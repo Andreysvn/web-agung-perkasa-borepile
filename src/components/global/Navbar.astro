@@ -8,11 +8,11 @@ import FaIcon from '../icons/FaIcon.astro';
   <div class="container">
     <a href="/" class="logo" aria-label="Agung Perkasa Borepile - Beranda">
       <img 
-        src="/imgs/logo-agung-perkasa-transparan.webp" 
+        src="/imgs/logo-agung-perkasa-white.png" 
         alt="Logo Agung Perkasa Borepile" 
         width="45" 
         height="45"
-        loading="lazy"
+        decoding="async"
       />
       <span>Agung Perkasa <br />Borepile</span>
     </a>
@@ -55,7 +55,7 @@ import FaIcon from '../icons/FaIcon.astro';
 <style>
   /* ===== NAVBAR ===== */
   .navbar {
-    background: #1a3a6e;
+    background: #1a3a6e !important;
     padding: 15px 0;
     position: fixed;
     width: 100%;
@@ -83,7 +83,7 @@ import FaIcon from '../icons/FaIcon.astro';
     align-items: center;
     gap: 10px;
     text-decoration: none;
-    color: #fff;
+    color: #fff !important;
     font-weight: bold;
     flex-shrink: 0;
   }
@@ -99,7 +99,7 @@ import FaIcon from '../icons/FaIcon.astro';
     font-size: 0.9rem;
     line-height: 1.2;
     transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    color: #fff;
+    color: #fff !important;
   }
 
   .nav-menu {
@@ -120,7 +120,7 @@ import FaIcon from '../icons/FaIcon.astro';
   .nav-menu a {
     display: inline-flex;
     align-items: center;
-    color: #fff;
+    color: #fff !important;
     text-decoration: none;
     font-weight: 500;
     padding: 8px 14px;
@@ -130,7 +130,7 @@ import FaIcon from '../icons/FaIcon.astro';
   }
 
   .nav-menu a:hover {
-    color: #e67e22;
+    color: #e67e22 !important;
     background: rgba(255, 255, 255, 0.08);
   }
 
@@ -197,7 +197,7 @@ import FaIcon from '../icons/FaIcon.astro';
     display: flex;
     align-items: center;
     gap: 6px;
-    color: #fff;
+    color: #fff !important;
   }
 
   .dropdown .dropbtn i {
