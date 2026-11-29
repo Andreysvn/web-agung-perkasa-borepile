@@ -83,38 +83,38 @@
   "projects": [
     {
       "title": "Gudang di Dunex Sunter, Jakarta Utara",
-      "image": "/imgs/borepile-gudang-dunex-sunter.webp",
+      "image": "/imgs/borepile-gedung-universitas-paramadina.webp",
       "imageFallback": "/imgs/borepile-gedung-universitas-paramadina.webp",
       "imageAlt": "Proyek bore pile diameter 50cm untuk gudang Dunex Sunter",
       "caption": "Bore Pile mini crane diameter 50cm untuk gudang di Sunter",
       "specs": "Bore pile mesin mini crane Ø50cm, kedalaman 15m, 30 titik",
-      "costCalc": "15m × Rp190.000 × 30 = <strong class=\"price-total\">Rp85.500.000</strong>",
+      "costCalc": "15m × Rp195.000 × 30 = <strong class=\"price-total\">Rp87.750.000</strong>",
       "mobilization": "Rp3.500.000",
-      "total": "<strong class=\"price-total\">Rp89.000.000</strong>",
+      "total": "<strong class=\"price-total\">Rp91.250.000</strong>",
       "time": "10-14 hari kerja"
     },
     {
       "title": "Ruko Besar di Meruya, Jakarta Barat",
-      "image": "/imgs/borepile-gedung-jakarta-barat.webp",
+      "image": "/imgs/bore-pile-rumah-green-mansion-jakarta-barat-agung-perkasa.webp",
       "imageFallback": "/imgs/borepile-gedung-universitas-paramadina.webp",
       "imageAlt": "Proyek bore pile diameter 50cm untuk ruko besar di Meruya, Jakarta Barat",
       "caption": "Bore Pile mini crane diameter 50cm untuk ruko besar di Meruya",
       "specs": "Bore pile mesin mini crane Ø50cm, kedalaman 12m, 24 titik",
-      "costCalc": "12m × Rp190.000 × 24 = <strong class=\"price-total\">Rp54.720.000</strong>",
+      "costCalc": "12m × Rp195.000 × 24 = <strong class=\"price-total\">Rp56.160.000</strong>",
       "mobilization": "Rp3.000.000",
-      "total": "<strong class=\"price-total\">Rp57.720.000</strong>",
+      "total": "<strong class=\"price-total\">Rp59.160.000</strong>",
       "time": "8-12 hari kerja"
     },
     {
       "title": "Gedung di Jakarta Pusat",
-      "image": "/imgs/borepile-gedung-jakarta-pusat.webp",
+      "image": "/imgs/borepile-mangga-besar-jakarta.webp",
       "imageFallback": "/imgs/borepile-mangga-besar-jakarta.webp",
       "imageAlt": "Proyek bore pile diameter 50cm untuk gedung di Cempaka Putih",
       "caption": "Bore Pile mini crane diameter 50cm untuk gedung",
       "specs": "Bore pile mesin mini crane Ø50cm, kedalaman 14m, 28 titik",
-      "costCalc": "14m × Rp190.000 × 28 = <strong class=\"price-total\">Rp74.480.000</strong>",
+      "costCalc": "14m × Rp195.000 × 28 = <strong class=\"price-total\">Rp76.440.000</strong>",
       "mobilization": "Rp3.000.000",
-      "total": "<strong class=\"price-total\">Rp77.480.000</strong>",
+      "total": "<strong class=\"price-total\">Rp79.440.000</strong>",
       "time": "9-13 hari kerja"
     }
   ],
@@ -206,7 +206,7 @@
     "heading": "Dokumentasi proyek bore pile diameter 50cm:",
     "items": [
       {
-        "image": "/imgs/borepile-gudang-dunex-sunter.webp",
+        "image": "/imgs/borepile-gedung-universitas-paramadina.webp",
         "imageFallback": "/imgs/borepile-gedung-universitas-paramadina.webp",
         "imageAlt": "Proses bore pile mini crane diameter 50cm untuk gudang Dunex Sunter, Jakarta Utara",
         "label": "Dunex Sunter, Jakarta Utara",
@@ -244,7 +244,7 @@
     },
     {
       "q": "Berapa standar harga jasa bor diameter 50cm?",
-      "a": "Standar harga jasa bor diameter 50cm: <strong>mesin Rp190.000/m</strong> untuk jasa pengeboran, perakitan besi tulangan, dan pengecoran beton (harga belum termasuk material)."
+      "a": "Standar harga jasa bor diameter 50cm: <strong>mesin Rp195.000/m</strong> untuk jasa pengeboran, perakitan besi tulangan, dan pengecoran beton (harga belum termasuk material)."
     },
     {
       "q": "Apakah bore pile diameter 50cm bisa dikerjakan manual?",
@@ -268,7 +268,7 @@
     },
     {
       "q": "Berapa biaya total bore pile 50cm untuk gudang?",
-      "a": "Untuk gudang dengan luas 300-500m², biasanya membutuhkan <strong>20-35 titik</strong> bore pile diameter 50cm dengan kedalaman 10-15 meter. Estimasi biaya jasa bor (belum termasuk material):</p><ul><li><strong>Mesin (Mini Crane):</strong> Rp190.000/m × 12m × 25 titik = <strong>Rp57.000.000</strong> + mobilisasi Rp3-3,5jt</li></ul><p>Gunakan <a href=\"#calculator-heading\">kalkulator di atas</a> untuk menghitung estimasi biaya proyek Anda secara lebih akurat."
+      "a": "Untuk gudang dengan luas 300-500m², biasanya membutuhkan <strong>20-35 titik</strong> bore pile diameter 50cm dengan kedalaman 10-15 meter. Estimasi biaya jasa bor (belum termasuk material):</p><ul><li><strong>Mesin (Mini Crane):</strong> Rp195.000/m × 12m × 25 titik = <strong>Rp57.000.000</strong> + mobilisasi Rp3-3,5jt</li></ul><p>Gunakan <a href=\"#calculator-heading\">kalkulator di atas</a> untuk menghitung estimasi biaya proyek Anda secara lebih akurat."
     }
   ],
   "internalLinks": [

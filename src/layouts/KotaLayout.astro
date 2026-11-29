@@ -98,7 +98,7 @@ const breadcrumbLd = breadcrumbItems.length > 0 ? JSON.stringify({
         "@type": "ListItem",
         "position": i + 1,
         "name": item.name,
-        "item": item.url,
+        "item": item.url.startsWith('http') ? item.url : new URL(item.url, config.siteUrl).href,
     })),
 }) : null;
 
@@ -200,8 +200,8 @@ const waLink = `https://wa.me/${config.company.whatsapp}?text=Halo%20Pak%2C%20Sa
 <body>
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P6GBTKJB" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-    <!-- Google Tag Manager (Deferred load) -->
-    <script is:inline>window.addEventListener('load',function(){
+    <!-- Google Tag Manager (Deferred load for LCP) -->
+    <script is:inline>
 let gtmLoaded = false;
 function loadGTM() {
   if (gtmLoaded) return;
@@ -212,16 +212,16 @@ function loadGTM() {
   "https://www.googletagmanager.com/gtm.js?id="+i+dl;f.parentNode.insertBefore(j,f);
   })(window,document,"script","dataLayer","GTM-P6GBTKJB");
 }
-window.addEventListener("scroll", loadGTM, {once: true});
-window.addEventListener("mousemove", loadGTM, {once: true});
-window.addEventListener("touchstart", loadGTM, {once: true});
+window.addEventListener("scroll", loadGTM, {once: true, passive: true});
+window.addEventListener("mousemove", loadGTM, {once: true, passive: true});
+window.addEventListener("touchstart", loadGTM, {once: true, passive: true});
 setTimeout(loadGTM, 3500);
-});</script>
+</script>
     <!-- End Google Tag Manager -->
 
     {hasGoogleAds && (
         <Fragment>
-            <script is:inline type="text/javascript" define:vars={{googleAdsId}}>let gtagLoaded = false; function loadGtag() { if (gtagLoaded) return; gtagLoaded = true; let script = document.createElement("script"); script.src = "https://www.googletagmanager.com/gtag/js?id=" + googleAdsId; script.async = true; document.head.appendChild(script); } window.addEventListener("scroll", loadGtag, {once: true}); window.addEventListener("mousemove", loadGtag, {once: true}); window.addEventListener("touchstart", loadGtag, {once: true}); </script>
+            <script is:inline type="text/javascript" define:vars={{googleAdsId}}>let gtagLoaded = false; function loadGtag() { if (gtagLoaded) return; gtagLoaded = true; let script = document.createElement("script"); script.src = "https://www.googletagmanager.com/gtag/js?id=" + googleAdsId; script.async = true; document.head.appendChild(script); } window.addEventListener("scroll", loadGtag, {once: true, passive: true}); window.addEventListener("mousemove", loadGtag, {once: true, passive: true}); window.addEventListener("touchstart", loadGtag, {once: true, passive: true}); setTimeout(loadGtag, 3500); </script>
             <script is:inline define:vars={{ googleAdsId }}>
                 window.addEventListener('load', function() {
                     window.dataLayer = window.dataLayer || [];

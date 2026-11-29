@@ -4,153 +4,197 @@
     "category": "borepile",
     "image": "/imgs/borepile-gedung-universitas-paramadina.jpg",
     "label": "Universitas Paramadina",
-    "detail": "Bore pile mini crane Ø40cm di Cipayung, Jakarta Timur"
+    "detail": "Bore pile mini crane Ø40cm di Cipayung, Jakarta Timur",
+    "width": 1000,
+    "height": 1331
   },
   {
     "id": 2,
     "category": "proses",
     "image": "/imgs/pengecoran-beton.jpg",
     "label": "Pengecoran Beton",
-    "detail": "Proses pengecoran bore pile menggunakan truk molen"
+    "detail": "Proses pengecoran bore pile menggunakan truk molen",
+    "width": 670,
+    "height": 1377
   },
   {
     "id": 3,
     "category": "borepile",
     "image": "/imgs/borepile-mini-crane-pantai-mutiara.jpeg",
     "label": "Pantai Mutiara",
-    "detail": "Bore pile mini crane Ø30cm di Pantai Mutiara, Jakarta Utara"
+    "detail": "Bore pile mini crane Ø30cm di Pantai Mutiara, Jakarta Utara",
+    "width": 720,
+    "height": 1280
   },
   {
     "id": 4,
     "category": "borepile",
     "image": "/imgs/borepile-asrama-pesantren-az-zikra-bogor-agung-perkasa.jpg",
     "label": "Asrama Pesantren AZ Zikra",
-    "detail": "Bore pile mini crane Ø40cm, kedalaman 8m, 80 titik di Gunung Sindur, Bogor"
+    "detail": "Bore pile mini crane Ø40cm, kedalaman 8m, 80 titik di Gunung Sindur, Bogor",
+    "width": 774,
+    "height": 1032
   },
   {
     "id": 5,
     "category": "borepile",
     "image": "/imgs/borepile-di-depan-mall-puri-indah-agung-perkasa.jpg",
     "label": "Mall Puri Indah",
-    "detail": "Bore pile mini crane Ø40cm, kedalaman 9m, 38 titik di Jakarta Barat"
+    "detail": "Bore pile mini crane Ø40cm, kedalaman 9m, 38 titik di Jakarta Barat",
+    "width": 800,
+    "height": 1063
   },
   {
     "id": 6,
     "category": "borepile",
     "image": "/imgs/bore-pile-rumah-green-mansion-jakarta-barat-agung-perkasa.jpeg",
     "label": "Perumahan Green Mansion",
-    "detail": "Bore pile mini crane Ø30cm, kedalaman 12m, 58 titik di Jakarta Barat"
+    "detail": "Bore pile mini crane Ø30cm, kedalaman 12m, 58 titik di Jakarta Barat",
+    "width": 780,
+    "height": 1040
   },
   {
     "id": 7,
     "category": "borepile",
     "image": "/imgs/bore-pile-rumah-di-pik.jpg",
     "label": "Rumah PIK",
-    "detail": "Bore pile mini crane Ø30cm di Pantai Indah Kapuk, Jakarta Utara"
+    "detail": "Bore pile mini crane Ø30cm di Pantai Indah Kapuk, Jakarta Utara",
+    "width": 800,
+    "height": 1063
   },
   {
     "id": 8,
     "category": "borepile",
     "image": "/imgs/bore-pile-mini-crane-dukuh-patra.jpeg",
     "label": "Dukuh Patra",
-    "detail": "Bore pile mini crane metode dry boring Ø40cm di Jakarta Selatan"
+    "detail": "Bore pile mini crane metode dry boring Ø40cm di Jakarta Selatan",
+    "width": 899,
+    "height": 1599
   },
   {
     "id": 9,
     "category": "borepile",
     "image": "/imgs/borepile-meruya-jakarta.jpg",
     "label": "Puri Kembangan",
-    "detail": "Bore pile mini crane Ø40cm untuk rumah di Jakarta Barat"
+    "detail": "Bore pile mini crane Ø40cm untuk rumah di Jakarta Barat",
+    "width": 910,
+    "height": 706
   },
   {
     "id": 10,
     "category": "borepile",
     "image": "/imgs/bore-pile-gading-serpong-medang-tangerang.jpeg",
     "label": "Gading Serpong",
-    "detail": "Bore pile mini crane metode wash boring di Tangerang"
+    "detail": "Bore pile mini crane metode wash boring di Tangerang",
+    "width": 716,
+    "height": 937
   },
   {
     "id": 11,
     "category": "borepile",
     "image": "/imgs/borepile-mini-crane-dan-tiang-pancang.jpeg",
     "label": "Serenade Lagoon",
-    "detail": "Bore pile mini crane di Serenade Lagoon III, Jakarta Utara"
+    "detail": "Bore pile mini crane di Serenade Lagoon III, Jakarta Utara",
+    "width": 1200,
+    "height": 1599
   },
   {
     "id": 12,
     "category": "borepile",
     "image": "/imgs/borepile-tambun-utara-bekasi.webp",
     "label": "Tambun Utara",
-    "detail": "Bore pile mini crane Ø50cm di Bekasi"
+    "detail": "Bore pile mini crane Ø50cm di Bekasi",
+    "width": 868,
+    "height": 1156
   },
   {
     "id": 13,
     "category": "borepile",
     "image": "/imgs/borepile-mangga-besar-jakarta.webp",
     "label": "Mangga Besar",
-    "detail": "Bore pile mini crane Ø40cm di Jakarta Pusat"
+    "detail": "Bore pile mini crane Ø40cm di Jakarta Pusat",
+    "width": 902,
+    "height": 1600
   },
   {
     "id": 14,
     "category": "borepile",
     "image": "/imgs/bore-pile-pantai-indah-kapuk-25-mei-2026.webp",
     "label": "Proyek PIK",
-    "detail": "Bore pile mini crane Ø30cm di Jakarta Utara"
+    "detail": "Bore pile mini crane Ø30cm di Jakarta Utara",
+    "width": 700,
+    "height": 700
   },
   {
     "id": 15,
     "category": "proses",
     "image": "/imgs/perakitan-besi-tulangan.jpg",
     "label": "Perakitan Besi Tulangan",
-    "detail": "Proses perakitan besi sebelum pengecoran"
+    "detail": "Proses perakitan besi sebelum pengecoran",
+    "width": 750,
+    "height": 996
   },
   {
     "id": 16,
     "category": "proses",
     "image": "/imgs/pengecoran-beton-borepile.webp",
     "label": "Pengecoran Beton",
-    "detail": "Proses pengecoran menggunakan molen mini di Jakarta"
+    "detail": "Proses pengecoran menggunakan molen mini di Jakarta",
+    "width": 901,
+    "height": 1600
   },
   {
     "id": 17,
     "category": "strauss",
     "image": "/imgs/hasil-lubang-borepile.webp",
     "label": "Strauss Pile Manual",
-    "detail": "Strauss pile Ø30cm di Pondok Pinang, Jakarta Selatan"
+    "detail": "Strauss pile Ø30cm di Pondok Pinang, Jakarta Selatan",
+    "width": 597,
+    "height": 690
   },
   {
     "id": 18,
     "category": "borepile",
     "image": "/imgs/logo-agung-perkasa.webp",
     "label": "Rumah Citra 6 Depok",
-    "detail": "Bore pile mini crane Ø40cm, kedalaman 10m, 45 titik di Depok"
+    "detail": "Bore pile mini crane Ø40cm, kedalaman 10m, 45 titik di Depok",
+    "width": 1500,
+    "height": 1151
   },
   {
     "id": 19,
     "category": "borepile",
     "image": "/imgs/logo-agung-perkasa.webp",
     "label": "Ruko Karawang",
-    "detail": "Bore pile mini crane Ø50cm untuk ruko 3 lantai di Karawang"
+    "detail": "Bore pile mini crane Ø50cm untuk ruko 3 lantai di Karawang",
+    "width": 1500,
+    "height": 1151
   },
   {
     "id": 20,
     "category": "proses",
     "image": "/imgs/logo-agung-perkasa.webp",
     "label": "Pengeboran Tanah Liat",
-    "detail": "Proses pengeboran dengan mesin mini crane di area tanah liat"
+    "detail": "Proses pengeboran dengan mesin mini crane di area tanah liat",
+    "width": 1500,
+    "height": 1151
   },
   {
     "id": 21,
     "category": "borepile",
     "image": "/imgs/logo-agung-perkasa.webp",
     "label": "Gedung Kantor Semarang",
-    "detail": "Bore pile Ø60cm, kedalaman 15m, 120 titik di Semarang"
+    "detail": "Bore pile Ø60cm, kedalaman 15m, 120 titik di Semarang",
+    "width": 1500,
+    "height": 1151
   },
   {
     "id": 22,
     "category": "strauss",
     "image": "/imgs/logo-agung-perkasa.webp",
     "label": "Rumah Tangerang Selatan",
-    "detail": "Strauss pile Ø30cm untuk rumah 2 lantai di Tangerang Selatan"
+    "detail": "Strauss pile Ø30cm untuk rumah 2 lantai di Tangerang Selatan",
+    "width": 1500,
+    "height": 1151
   }
 ]

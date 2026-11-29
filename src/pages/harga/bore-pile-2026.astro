@@ -217,7 +217,7 @@ const faqLd = JSON.stringify({
                 <div class="project-card">
                     <div class="project-row">
                         <div class="project-img">
-                            <img src={project.img} onerror={project.fallback ? `this.src='${project.fallback}'; this.onerror=null;` : null} alt={project.alt} loading="lazy">
+                            <img src={project.img} width="800" height="600" onerror={project.fallback ? `this.src='${project.fallback}'; this.onerror=null;` : null} alt={project.alt} loading="lazy">
                             <div class="project-caption">{project.caption}</div>
                         </div>
                         <div class="project-text">

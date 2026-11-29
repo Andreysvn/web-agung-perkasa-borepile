@@ -25,8 +25,8 @@ import CityArticles from '../../../../../components/city/CityArticles.astro';
 import CityInternalLinks from '../../../../../components/city/CityInternalLinks.astro';
 
 // Format harga untuk meta deskripsi
-const mesinMulai = pricing.mesin.find((item) => item.price > 0)?.price.toLocaleString('id-ID') || "120.000";
-const manualMulai = pricing.manual.find((item) => item.price > 0)?.price.toLocaleString('id-ID') || "70.000";
+const mesinMulai = pricing.mesin.find((item) => item.price > 0)?.price.toLocaleString('id-ID') || "125.000";
+const manualMulai = pricing.manual.find((item) => item.price > 0)?.price.toLocaleString('id-ID') || "75.000";
 
 // Format tanggal update
 const updateDate = new Date(cityData.priceUpdatedAt || pricing.priceUpdatedAt).toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
@@ -36,8 +36,8 @@ const seoTitle = `Jasa & Harga Bore Pile ${cityData.name} Terpercaya | Agung Per
 const seoDesc = `Jasa Bore Pile & Strauss Pile ${cityData.name} terpercaya. Harga mesin mulai Rp${mesinMulai}/m, manual Rp${manualMulai}/m. Melayani seluruh ${cityData.name}.`;
 const canonical = `https://agungperkasaborepile.com/jasa/bore-pile/${cityData.slug}/`;
 
-const firstMesinPrice = pricing.mesin[0]?.price || 120000;
-const firstManualPrice = pricing.manual[0]?.price || 70000;
+const firstMesinPrice = pricing.mesin[0]?.price || 125000;
+const firstManualPrice = pricing.manual[0]?.price || 75000;
 
 // Schema - Service
 const serviceSchema = JSON.stringify({

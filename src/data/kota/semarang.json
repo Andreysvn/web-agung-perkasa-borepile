@@ -4,7 +4,7 @@
   "year": 2026,
   "geoRegion": "ID-JT",
   "geoPlacename": "Semarang",
-  "heroImage": "/imgs/bore-pile-semarang.png",
+  "heroImage": "/imgs/bore-pile-semarang.webp",
   "heroAlt": "Pengerjaan bore pile mesin mini crane Agung Perkasa di Semarang untuk pondasi bangunan di tanah lempung",
   "heroCaption": "Pengeboran pondasi bore pile menggunakan mesin mini crane di wilayah Semarang",
   "heroWidth": 372,
@@ -99,9 +99,9 @@
       "imageAlt": "Pekerjaan pondasi bore pile mini crane Ø40cm untuk gedung kantor di Semarang Bawah",
       "imageCaption": "Bore pile metode wash boring di kawasan komersial Semarang Bawah",
       "specs": "Bore pile mesin mini crane Ø40cm, kedalaman 15m, 24 titik<br>Metode: Wash Boring (Bor basah) - Lapisan lempung aluvial Semarang Bawah",
-      "costCalc": "15m × Rp140.000 × 24 = Rp48.600.000",
+      "costCalc": "15m × Rp140.000 × 24 = Rp50.400.000",
       "mobilization": "Rp6.000.000",
-      "total": "Rp54.600.000",
+      "total": "Rp56.400.000",
       "time": "7-9 hari kerja",
       "hasImage": true
     },
@@ -111,9 +111,9 @@
       "imageAlt": null,
       "imageCaption": null,
       "specs": "Bore pile mesin mini crane Ø30cm, kedalaman 12m, 20 titik<br>Metode: Dry Boring (Bor kering) - Lereng perbukitan tanah lempung padas",
-      "costCalc": "12m × Rp125.000 × 20 = Rp28.800.000",
+      "costCalc": "12m × Rp125.000 × 20 = Rp30.000.000",
       "mobilization": "Rp6.500.000",
-      "total": "Rp35.300.000",
+      "total": "Rp36.500.000",
       "time": "6-8 hari kerja",
       "hasImage": false
     },
@@ -125,7 +125,7 @@
       "specs": "Strauss pile (bore pile manual) Ø20cm, kedalaman 6m, 16 titik<br>Metode: Manual Putar - Akses gang sempit (strauss pile) padat penduduk",
       "costCalc": "6m × Rp75.000 × 16 = Rp7.200.000",
       "mobilization": "Rp2.000.000",
-      "total": "Rp 7.200.000",
+      "total": "Rp9.200.000",
       "time": "4-5 hari kerja",
       "hasImage": false
     }

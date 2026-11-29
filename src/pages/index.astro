@@ -2,10 +2,9 @@
 import pricing from '../data/harga.json';
 const mesinPrice = pricing.mesin.find(i => i.price > 0)?.price || 125000;
 const manualPrice = pricing.manual.find(i => i.price > 0)?.price || 75000;
-const maxManualDepth = 8;
+const maxManualDepth = pricing.manual.find(i => i.price > 0)?.maxDepth || 10;
 // src/pages/index.astro
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { localBusinessSchema } from '../lib/schema.js';
 import config from '../data/config.json';
 import FaIcon from '../components/icons/FaIcon.astro';
 ---

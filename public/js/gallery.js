@@ -93,6 +93,7 @@
             var cardCategory = card.getAttribute('data-category');
             if (category === 'all' || cardCategory === category) {
                 card.style.display = 'block';
+                card.classList.remove('hidden');
                 visibleCount++;
                 card.style.animation = 'fadeInUp 0.4s ease forwards';
             } else {

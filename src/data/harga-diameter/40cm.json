@@ -93,9 +93,9 @@
       "imageAlt": "Proyek bore pile diameter 40cm untuk gedung Universitas Paramadina Jakarta Timur",
       "caption": "Bore Pile mini crane diameter 40cm untuk gedung universitas",
       "specs": "Bore pile mesin mini crane Ø40cm, kedalaman 15m, 32 titik",
-      "costCalc": "15m × Rp135.000 × 32 = <strong class=\"price-total\">Rp64.800.000</strong>",
+      "costCalc": "15m × Rp140.000 × 32 = <strong class=\"price-total\">Rp67.200.000</strong>",
       "mobilization": "Rp3.000.000",
-      "total": "<strong class=\"price-total\">Rp67.800.000</strong>",
+      "total": "<strong class=\"price-total\">Rp70.200.000</strong>",
       "time": "7-10 hari kerja"
     },
     {
@@ -104,21 +104,21 @@
       "imageAlt": "Proyek bore pile diameter 40cm untuk ruko di Meruya, Jakarta Barat",
       "caption": "Bore Pile mini crane diameter 40cm untuk ruko di Meruya",
       "specs": "Bore pile mesin mini crane Ø40cm, kedalaman 12m, 20 titik",
-      "costCalc": "12m × Rp135.000 × 20 = <strong class=\"price-total\">Rp32.400.000</strong>",
+      "costCalc": "12m × Rp140.000 × 20 = <strong class=\"price-total\">Rp33.600.000</strong>",
       "mobilization": "Rp3.000.000",
-      "total": "<strong class=\"price-total\">Rp35.400.000</strong>",
+      "total": "<strong class=\"price-total\">Rp36.600.000</strong>",
       "time": "5-7 hari kerja"
     },
     {
       "title": "Ruko 2 Lantai (Manual) di Jakarta Selatan",
-      "image": "/imgs/strauss-pile-pondok-pinang.webp",
+      "image": "/imgs/hasil-lubang-borepile.webp",
       "imageFallback": "/imgs/borepile-depok.webp",
       "imageAlt": "Proses bore pile manual diameter 40cm (strauss pile) di area terbatas",
       "caption": "Bore Pile manual diameter 40cm di area terbatas",
       "specs": "Strauss pile (bore pile manual) Ø40cm, kedalaman 8m, 16 titik",
-      "costCalc": "8m × Rp100.000 × 16 = <strong class=\"price-total\">Rp12.800.000</strong>",
+      "costCalc": "8m × Rp120.000 × 16 = <strong class=\"price-total\">Rp15.360.000</strong>",
       "mobilization": "Rp1.000.000",
-      "total": "<strong class=\"price-total\">Rp13.800.000</strong>",
+      "total": "<strong class=\"price-total\">Rp16.360.000</strong>",
       "time": "8-12 hari kerja"
     }
   ],
@@ -259,7 +259,7 @@
     },
     {
       "q": "Berapa rincian harga jasa bore pile diameter 40cm per meter?",
-      "a": "Untuk wilayah Jabodetabek, harga jasa bor diameter 40cm menggunakan <strong>mesin (Mini Crane/Gawangan) adalah Rp135.000 per meter</strong>. Kami juga menyediakan jasa manual (Strauss Pile) di harga Rp120.000 per meter, namun kami lebih menyarankan pemakaian mesin karena proses pengeboran 40cm secara manual memakan waktu lebih lama. Harga di atas adalah biaya murni untuk jasa bor, perakitan besi tulangan, dan pengecoran (belum termasuk material beton dan besi)."
+      "a": "Untuk wilayah Jabodetabek, harga jasa bor diameter 40cm menggunakan <strong>mesin (Mini Crane/Gawangan) adalah Rp140.000 per meter</strong>. Kami juga menyediakan jasa manual (Strauss Pile) di harga Rp120.000 per meter, namun kami lebih menyarankan pemakaian mesin karena proses pengeboran 40cm secara manual memakan waktu lebih lama. Harga di atas adalah biaya murni untuk jasa bor, perakitan besi tulangan, dan pengecoran (belum termasuk material beton dan besi)."
     },
     {
       "q": "Kapan sebaiknya menggunakan diameter 40cm dibanding 30cm?",

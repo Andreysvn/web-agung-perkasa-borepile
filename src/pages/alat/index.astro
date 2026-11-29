@@ -1,7 +1,7 @@
 ---
 import pricing from '../../data/harga.json';
 const manualPrice = pricing.manual.find(i => i.price > 0)?.price || 75000;
-const mesinPrice = pricing.mesin.find(i => i.price > 0)?.price || 120000;
+const mesinPrice = pricing.mesin.find(i => i.price > 0)?.price || 125000;
 
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import config from '../../data/config.json';
@@ -19,7 +19,7 @@ const orgLd = JSON.stringify(organizationSchema({
 }));
 ---
 
-<BaseLayout title="Layanan Agung Perkasa | Jasa Bore Pile & Strauss Pile"
+<BaseLayout disableGlobalJs={true} title="Layanan Agung Perkasa | Jasa Bore Pile & Strauss Pile"
     description="Pusat layanan jasa bore pile dan strauss pile untuk seluruh Indonesia. Temukan kontraktor pondasi dalam terbaik di kota Anda. Konsultasi gratis."
     bodyClass="services">
     <Fragment slot="head">
@@ -44,36 +44,14 @@ const orgLd = JSON.stringify(organizationSchema({
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
 
     <!-- Font Awesome -->
-    <!-- Ahrefs Analytics -->
-    <script is:inline src="https://analytics.ahrefs.com/analytics.js" data-key="F3ndI7tGSH1XWvznEXqZgQ" defer></script>
 
     <!-- CSS -->
     <link rel="stylesheet" href="/css/jasa.css">
     </Fragment>
 
 
-     <!-- Google Tag Manager -->
-    <script is:inline>
-let gtmLoaded = false;
-function loadGTM() {
-  if (gtmLoaded) return;
-  gtmLoaded = true;
-  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":
-  new Date().getTime(),event:"gtm.js"});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!="dataLayer"?"&l="+l:"";j.async=true;j.src=
-  "https://www.googletagmanager.com/gtm.js?id="+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,"script","dataLayer","GTM-P6GBTKJB");
-}
-window.addEventListener("scroll", loadGTM, {once: true});
-window.addEventListener("mousemove", loadGTM, {once: true});
-window.addEventListener("touchstart", loadGTM, {once: true});
-setTimeout(loadGTM, 3500);
-</script>
-    <!-- End Google Tag Manager -->
-    <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
 
     <!-- ===== MAIN ===== -->
-    <main id="main-content">
         <div class="blog-container">
 
             <!-- ===== BREADCRUMB ===== -->
@@ -103,7 +81,7 @@ setTimeout(loadGTM, 3500);
             <div class="card-img-wrapper">
                 <img src="/imgs/borepile-mesin-biru.webp" 
                      alt="Jasa Bore Pile menggunakan mesin mini crane untuk pondasi dalam metode bore pile wash boring" 
-                     loading="lazy">
+                     loading="lazy" width="900" height="1197">
             </div>
             <div class="card-body">
                 <h3>Bore Pile</h3>
@@ -120,7 +98,7 @@ setTimeout(loadGTM, 3500);
             <div class="card-img-wrapper">
                 <img src="/imgs/strauss-pile-asli-1.jpg" 
                      alt="Jasa Strauss Pile manual untuk pondasi rumah tinggal" 
-                     loading="lazy">
+                     loading="lazy" width="768" height="1024">
             </div>
             <div class="card-body">
                 <h3>Strauss Pile</h3>
@@ -178,12 +156,12 @@ setTimeout(loadGTM, 3500);
             <div class="equip-img-wrapper">
                 <img src="/imgs/icons/bore-pile-mesin-mini-crane-icon-agung-perkasa.svg" 
                      alt="Mesin bore pile mini crane" 
-                     loading="lazy">
+                     loading="lazy" width="1024" height="1536">
             </div>
             <div class="equip-body">
                 <div class="equip-header">
                     <div class="equip-icon">
-                        <img src="/imgs/logo-agung-perkasa.webp" alt="" loading="lazy">
+                        <img src="/imgs/logo-agung-perkasa.webp" alt="" loading="lazy" width="1500" height="1151">
                     </div>
                     <h3>Mini Crane</h3>
                 </div>
@@ -203,12 +181,12 @@ setTimeout(loadGTM, 3500);
             <div class="equip-img-wrapper">
                 <img src="/imgs/icons/bore-pile-mesin-gawangan-icon-agung-perkasa.svg" 
                      alt="Mesin bore pile gawangan" 
-                     loading="lazy">
+                     loading="lazy" width="1024" height="1536">
             </div>
             <div class="equip-body">
                 <div class="equip-header">
                     <div class="equip-icon">
-                        <img src="/imgs/logo-agung-perkasa.webp" alt="" loading="lazy">
+                        <img src="/imgs/logo-agung-perkasa.webp" alt="" loading="lazy" width="1500" height="1151">
                     </div>
                     <h3>Gawangan</h3>
                 </div>
@@ -228,12 +206,12 @@ setTimeout(loadGTM, 3500);
             <div class="equip-img-wrapper">
                 <img src="/imgs/icons/strauss-pile-icon-agung-perkasa.svg" 
                      alt="Strauss pile bore pile manual" 
-                     loading="lazy">
+                     loading="lazy" width="1024" height="1536">
             </div>
             <div class="equip-body">
                 <div class="equip-header">
                     <div class="equip-icon">
-                        <img src="/imgs/logo-agung-perkasa.webp" alt="" loading="lazy">
+                        <img src="/imgs/logo-agung-perkasa.webp" alt="" loading="lazy" width="1500" height="1151">
                     </div>
                     <h3>Strauss Pile</h3>
                 </div>
@@ -310,17 +288,8 @@ setTimeout(loadGTM, 3500);
             </section>
 
         </div>
-    </main>
 
-    <!-- ===== WHATSAPP FLOAT ===== -->
-    <a href={`https://wa.me/${config.company.whatsapp}?text=Halo%20Pak%2C%20Saya%20dari%20website%20Pusat%20Layanan%20ingin%20konsultasi%20soal%20bore%20pile.`} class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat konsultasi melalui WhatsApp">
-        <FaIcon class="fab fa-whatsapp" />
-    </a>
 
-    <!-- ===== SCROLL TOP ===== -->
-    <button class="scroll-top" id="scrollTop" aria-label="Kembali ke atas">
-        <FaIcon class="fas fa-arrow-up" />
-    </button>
 
     <!-- ===== JS EXTERNAL ===== -->
     <script is:inline src="/js/jasa.js" defer></script>
@@ -328,7 +297,6 @@ setTimeout(loadGTM, 3500);
     <!-- ============================================================
          SCHEMA
          ============================================================ -->
-    <script type="application/ld+json" set:html={orgLd} />
 
     <script type="application/ld+json">
     {
@@ -344,45 +312,14 @@ setTimeout(loadGTM, 3500);
             {
                 "@type": "ListItem",
                 "position": 2,
-                "name": "Pusat Layanan",
-                "item": "https://agungperkasaborepile.com/jasa/"
+                "name": "Layanan Agung Perkasa",
+                "item": "https://agungperkasaborepile.com/alat/"
             }
         ]
     }
     </script>
 
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            {
-                "@type": "Question",
-                "name": "Apa perbedaan Bore Pile dan Strauss Pile?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Bore Pile menggunakan mesin mini crane atau gawangan, cocok untuk rumah, ruko, gudang, dan bangunan bertingkat. Strauss Pile dikerjakan secara manual, lebih ekonomis dan cocok untuk rumah tinggal atau ruko."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Berapa biaya bore pile per meter?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Harga mulai dari Rp{manualPrice.toLocaleString('id-ID')} - Rp{mesinPrice.toLocaleString('id-ID')}/meter tergantung diameter, kedalaman, dan jenis alat yang digunakan."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Apakah melayani proyek skala kecil (rumah tinggal)?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Ya! Kami melayani berbagai skala proyek, dari rumah tinggal 1 lantai hingga gedung bertingkat tinggi."
-                }
-            }
-        ]
-    }
-    </script>
+    <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apa perbedaan Bore Pile dan Strauss Pile?","acceptedAnswer":{"@type":"Answer","text":"Bore Pile menggunakan mesin mini crane atau gawangan, cocok untuk rumah, ruko, gudang, dan bangunan bertingkat. Strauss Pile dikerjakan secara manual, lebih ekonomis dan cocok untuk rumah tinggal atau ruko."}},{"@type":"Question","name":"Berapa biaya bore pile per meter?","acceptedAnswer":{"@type":"Answer","text":`Harga mulai dari Rp${manualPrice.toLocaleString('id-ID')} - Rp${mesinPrice.toLocaleString('id-ID')}/meter tergantung diameter, kedalaman, dan jenis alat yang digunakan.`}},{"@type":"Question","name":"Apakah melayani proyek skala kecil (rumah tinggal)?","acceptedAnswer":{"@type":"Answer","text":"Ya! Kami melayani berbagai skala proyek, dari rumah tinggal 1 lantai hingga gedung bertingkat tinggi."}}]})}></script>
 
 
 </BaseLayout>

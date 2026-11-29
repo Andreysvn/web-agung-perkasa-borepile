@@ -11,7 +11,7 @@
   "heroCaption": "Bore pile diameter 80cm untuk proyek gedung bertingkat",
   "heroText": "<strong>Bore pile diameter 80cm</strong> adalah ukuran standar untuk bangunan bertingkat dan infrastruktur skala besar seperti <strong>gedung perkantoran, apartemen, hotel, rumah sakit, dan pabrik berat</strong> di Jakarta dan seluruh Pulau Jawa.\n                    Dengan daya dukung mencapai 100-150 ton per titik, diameter 80cm menjadi pilihan utama untuk proyek-proyek konstruksi yang membutuhkan pondasi sangat kokoh. Kalkulator ini dibuat untuk menghitung estimasi <strong>total biaya</strong> jasa borepile diameter 80cm dengan metode mesin.",
   "descriptionTemplate": "Harga bore pile diameter 80cm terbaru 2026 seluruh Pulau Jawa. Kalkulator estimasi biaya proyek gedung 5-8 lantai. Konsultasi gratis.",
-  "localBusinessDescTemplate": "Jasa bore pile diameter 80cm terpercaya dengan pengalaman lebih dari 10 tahun. Harga bore pile mesin mulai dari Rp70.000/m untuk gedung 5-8 lantai. Konsultasi gratis.",
+  "localBusinessDescTemplate": "Jasa bore pile diameter 80cm terpercaya dengan pengalaman lebih dari 10 tahun untuk gedung 5-8 lantai. Konsultasi gratis.",
   "defaultDiameter": 80,
   "priceTableNote": "Berikut <strong>harga JASA PENGEBORAN SAJA</strong> (belum termasuk material beton & besi) untuk wilayah Jakarta dan sekitarnya. Untuk diameter 80cm, semua pengerjaan menggunakan mesin karena kemampuan daya dukung dan efisiensi yang maksimal.",
   "mesinHighlight": {
@@ -92,7 +92,7 @@
   "projects": [
     {
       "title": "Gedung Perkantoran di Jakarta Pusat",
-      "image": "/imgs/borepile-gedung-jakarta-pusat.webp",
+      "image": "/imgs/borepile-mangga-besar-jakarta.webp",
       "imageFallback": "/imgs/borepile-mangga-besar-jakarta.webp",
       "imageAlt": "Proyek bore pile diameter 80cm untuk gedung perkantoran di Jakarta Pusat",
       "caption": "Bore Pile diameter 80cm untuk gedung perkantoran",
@@ -103,7 +103,7 @@
     },
     {
       "title": "Apartemen di Jakarta Barat",
-      "image": "/imgs/borepile-gedung-jakarta-barat.webp",
+      "image": "/imgs/bore-pile-rumah-green-mansion-jakarta-barat-agung-perkasa.webp",
       "imageFallback": "/imgs/borepile-gedung-universitas-paramadina.webp",
       "imageAlt": "Proyek bore pile diameter 80cm untuk apartemen di Jakarta Barat",
       "caption": "Bore Pile diameter 80cm untuk proyek apartemen",
@@ -204,7 +204,7 @@
     "heading": "Dokumentasi proyek bore pile diameter 80cm:",
     "items": [
       {
-        "image": "/imgs/borepile-gedung-jakarta-pusat.webp",
+        "image": "/imgs/borepile-mangga-besar-jakarta.webp",
         "imageFallback": "/imgs/borepile-mangga-besar-jakarta.webp",
         "imageAlt": "Proyek bore pile diameter 80cm untuk gedung perkantoran di Jakarta Pusat",
         "label": "Gedung Perkantoran, Jakarta Pusat",

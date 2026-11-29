@@ -1,7 +1,7 @@
 ---
 import pricing from '../../data/harga.json';
 const manualPrice = pricing.manual.find(i => i.price > 0)?.price || 75000;
-const mesinPrice = pricing.mesin.find(i => i.price > 0)?.price || 120000;
+const mesinPrice = pricing.mesin.find(i => i.price > 0)?.price || 125000;
 const maxManualDepth = pricing.manual.find(i => i.price > 0)?.maxDepth || 6;
 
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -13,7 +13,7 @@ import FaIcon from '../../components/icons/FaIcon.astro';
 
 ---
 
-<BaseLayout title="Borepile vs Strauss Pile: Perbedaan, Keunggulan, dan Kekurangannya"
+<BaseLayout disableGlobalJs={true} title="Borepile vs Strauss Pile: Perbedaan, Keunggulan, dan Kekurangannya"
     description="Bandingkan bore pile vs strauss pile. Ketahui perbedaan, keunggulan, kekurangan, dan pilih pondasi yang tepat untuk proyek Anda."
     bodyClass="article-page">
     <Fragment slot="head">
@@ -42,8 +42,6 @@ import FaIcon from '../../components/icons/FaIcon.astro';
     
     <!-- Preconnect & DNS Prefetch -->
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
-    <!-- Ahrefs Analytics -->
-    <script is:inline src="https://analytics.ahrefs.com/analytics.js" data-key="F3ndI7tGSH1XWvznEXqZgQ" defer></script>
     
     <!-- CSS EKSTERNAL -->
     <link rel="stylesheet" href="/css/harga.css">
@@ -54,28 +52,8 @@ import FaIcon from '../../components/icons/FaIcon.astro';
     </Fragment>
 
 
-     <!-- Google Tag Manager -->
-    <script is:inline>
-let gtmLoaded = false;
-function loadGTM() {
-  if (gtmLoaded) return;
-  gtmLoaded = true;
-  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":
-  new Date().getTime(),event:"gtm.js"});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!="dataLayer"?"&l="+l:"";j.async=true;j.src=
-  "https://www.googletagmanager.com/gtm.js?id="+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,"script","dataLayer","GTM-P6GBTKJB");
-}
-window.addEventListener("scroll", loadGTM, {once: true});
-window.addEventListener("mousemove", loadGTM, {once: true});
-window.addEventListener("touchstart", loadGTM, {once: true});
-setTimeout(loadGTM, 3500);
-</script>
-    <!-- End Google Tag Manager -->
     
-    <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
     
-    <main id="main-content">
         <div class="blog-container">
             <!-- ===== BREADCRUMB ===== -->
             <nav class="breadcrumb" aria-label="Breadcrumb navigasi">
@@ -105,7 +83,7 @@ setTimeout(loadGTM, 3500);
 
                 <h2>Apa Itu Borepile?</h2>
                 <figure>
-                    <img class="blog-image" src="/imgs/borepile-dan-truk-molen.webp" alt="Proyek borepile dengan truk molen" loading="lazy" decoding="async">
+                    <img class="blog-image" src="/imgs/borepile-dan-truk-molen.webp" alt="Proyek borepile dengan truk molen" loading="lazy" decoding="async" width="400" height="400">
                 </figure>
                 <p><strong>Borepile</strong> adalah metode pembuatan pondasi dengan cara melubangi tanah, merakit dan memasang tulangan beton, lalu mengecor beton saat di tempat/lokasi, proses tersebut menggunakan mesin bor berukuran besar yang dapat mencapai kedalaman presisi hingga <strong>30 meter</strong>. Metode ini melibatkan:</p>
                 <ul>
@@ -121,7 +99,7 @@ setTimeout(loadGTM, 3500);
 
                 <h2>Apa Itu Strauss Pile?</h2>
                 <figure>
-                    <img class="blog-image" src="/imgs/hasil-lubang-borepile.webp" alt="Proyek strauss pile" loading="lazy" decoding="async">
+                    <img class="blog-image" src="/imgs/hasil-lubang-borepile.webp" alt="Proyek strauss pile" loading="lazy" decoding="async" width="597" height="690">
                     <figcaption class="blog-image-caption">Contoh proyek strauss pile.</figcaption>
                 </figure>
                 <p><strong>Strauss pile</strong> adalah metode pembuatan pondasi yang sama dengan borepile yaitu melakukan pengeboran, perakitan tulangan beton, dan mengecor beton saat berada di lokasi. Perbdedaannya terletak pada mesin yang digunakan, strauss pile tidak menggunakan mesin bor khusus seperti bore pile melainkan dengan menggunakan bor tangan/manual menggunakan full tenaga manusia dalam proses pengerjaan, mulai dari pengeboran hingga pengecoran, jadi tidak memerlukan mesin yang besar dalam proses pengeborannya, oleh karena itu strauss lebih sederhana dan ringan dalam pengerjaannya, bisa masuk ke dalam area terbatas seperti gang sempit, berbeda dengan borepile yang memerlukan lokasi lebih luas untuk mobilisasi alat pengeboran. Karakteristiknya:</p>
@@ -165,8 +143,8 @@ setTimeout(loadGTM, 3500);
                         </tr>
                         <tr>
                             <td><strong>Biaya (per meter)</strong></td>
-                            <td>Rp {mesinPrice.toLocaleString('id-ID')} - 190.000</td>
-                            <td>Rp{manualPrice.toLocaleString('id-ID')} - 100.000</td>
+                            <td>Rp {mesinPrice.toLocaleString('id-ID')} - 195.000</td>
+                            <td>Rp{manualPrice.toLocaleString('id-ID')} - 120.000</td>
                         </tr>
                         <tr>
                             <td><strong>Ruang Kerja</strong></td>
@@ -322,7 +300,7 @@ setTimeout(loadGTM, 3500);
                         <article class="article-card">
                             <a href="/harga/bore-pile/30cm/" class="article-link">
                                 <div class="article-image">
-                                    <img src="/imgs/hasil-lubang-borepile.webp" alt="Hasil lubang bore pile diameter 30cm yang sudah dimasukan tulangan besi struktur pondasi" loading="lazy">
+                                    <img src="/imgs/hasil-lubang-borepile.webp" alt="Hasil lubang bore pile diameter 30cm yang sudah dimasukan tulangan besi struktur pondasi" loading="lazy" width="597" height="690">
                                     <span class="article-category">Harga</span>
                                 </div>
                                 <div class="article-content">
@@ -338,7 +316,7 @@ setTimeout(loadGTM, 3500);
                         <article class="article-card">
                             <a href="/artikel/borepile-vs-tiang-pancang/" class="article-link">
                                 <div class="article-image">
-                                    <img src="/imgs/borepile-pik.webp" alt="Alat bore pile mini crane dan tiang pancang bersebelahan di Lokasi Proyek PIK, Jakarta Utara" loading="lazy">
+                                    <img src="/imgs/borepile-pik.webp" alt="Alat bore pile mini crane dan tiang pancang bersebelahan di Lokasi Proyek PIK, Jakarta Utara" loading="lazy" width="1200" height="1599">
                                     <span class="article-category">Perbandingan & Tips</span>
                                 </div>
                                 <div class="article-content">
@@ -377,18 +355,9 @@ setTimeout(loadGTM, 3500);
 
             </div>
         </div>
-    </main>
 
     <!-- ===== WHATSAPP FLOAT & SCROLL TOP ===== -->
-    <a href={`https://wa.me/${config.company.whatsapp}?text=Halo%20Pak%2C%20Saya%20dari%20website%20ingin%20menanyakan%20terkait%20penawaran%20harga%20bore%20pile.`} 
-       class="whatsapp-float" 
-       target="_blank" 
-       rel="noopener noreferrer" 
-       aria-label="Chat konsultasi melalui WhatsApp">
-       <FaIcon class="fab fa-whatsapp" />
-    </a>
     
-    <button class="scroll-top" id="scrollTop" aria-label="Kembali ke atas"><FaIcon class="fas fa-arrow-up" /></button>
 
     <!-- ===== SCHEMA MARKUP ===== -->
 
@@ -422,97 +391,7 @@ setTimeout(loadGTM, 3500);
 
     <!-- ARTICLE SCHEMA -->
     <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"Article","headline":"Borepile vs Strauss Pile: Perbedaan, Keunggulan, dan Kekurangannya","description":"Bandingkan bore pile vs strauss pile. Ketahui perbedaan, keunggulan, kekurangan, dan pilih pondasi yang tepat untuk proyek Anda.","image":"https://agungperkasaborepile.com/imgs/logo-agung-perkasa.webp","author":{"@type":"Organization","name":"Agung Perkasa Borepile"},"publisher":{"@type":"Organization","name":"Agung Perkasa Borepile","logo":{"@type":"ImageObject","url":"https://agungperkasaborepile.com/imgs/logo-agung-perkasa-transparan.png"}},"datePublished":"2026-03-10","dateModified":config.lastUpdated,"mainEntityOfPage":{"@type":"WebPage","@id":"https://agungperkasaborepile.com/artikel/bore-pile-vs-strauss-pile/"}})}></script>
-
-    <!-- LOCAL BUSINESS SCHEMA -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "Agung Perkasa Borepile",
-        "image": "https://agungperkasaborepile.com/imgs/logo-agung-perkasa-transparan.png",
-        "description": "Jasa bore pile terpercaya dengan pengalaman lebih dari 10 tahun di Jakarta dan seluruh Pulau Jawa.",
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Jl. Sunter Muara II, RT.17/RW.05, Sunter Agung",
-            "addressLocality": "Jakarta Utara",
-            "addressRegion": "DKI Jakarta",
-            "postalCode": "14350",
-            "addressCountry": "ID"
-        },
-        "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": "-6.1493743",
-            "longitude": "106.8534975"
-        },
-        "url": "https://agungperkasaborepile.com/",
-        "telephone": "+6285710277854",
-        "priceRange": "Rp{manualPrice.toLocaleString('id-ID')} - Rp360.000",
-        "openingHours": "Mo-Su 07:00-23:00",
-        "areaServed": [
-            { "@type": "City", "name": "Jakarta" },
-            { "@type": "City", "name": "Bekasi" },
-            { "@type": "City", "name": "Depok" },
-            { "@type": "City", "name": "Tangerang" },
-            { "@type": "City", "name": "Bogor" }
-        ]
-    }
-    </script>
     <!-- ===== FAQ SCHEMA ===== -->
-<script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-        {
-            "@type": "Question",
-            "name": "Mana yang lebih kuat, bore pile atau strauss pile?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Bore pile jauh lebih kuat. Bore pile mampu menahan beban hingga 200+ ton dengan kedalaman 30 meter, sedangkan strauss pile hanya 10-30 ton dengan kedalaman 10 meter. Untuk bangunan bertingkat atau beban berat, bore pile adalah pilihan yang tepat."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "Apakah strauss pile bisa untuk rumah 2 lantai?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Bisa, dengan catatan. Strauss pile bisa digunakan untuk rumah 2 lantai jika kondisi tanah sudah keras di kedalaman 5-8 meter dan beban bangunan tidak terlalu berat. Namun untuk hasil lebih aman, kami sarankan bore pile untuk rumah 2 lantai."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "Berapa perbedaan harga bore pile dan strauss pile?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Harga bore pile Rp{mesinPrice.toLocaleString('id-ID')} - 400.000/m (tergantung diameter), harga tersebut untuk pengeboran, perakitan besi, dan pengecoran saja (belum termasuk material dan biaya tambahan lainnya), sedangkan strauss pile Rp{manualPrice.toLocaleString('id-ID')} - 100.000/m. Perbedaan harga sekitar 50-70% lebih murah untuk strauss pile, tetapi dengan kapasitas beban yang lebih rendah."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "Apakah bore pile bisa dikerjakan di gang sempit?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Tidak bisa. Bore pile membutuhkan akses jalan yang cukup lebar untuk mobilisasi alat berat seperti mini crane. Untuk area gang sempit, strauss pile adalah solusi yang tepat karena mobilisasi alatnya lebih fleksibel."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "Berapa kedalaman maksimal bore pile dan strauss pile?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Bore pile: hingga 30 meter (mini crane). Strauss pile: hingga 10 meter (manual). Kedalaman yang dibutuhkan tergantung pada kondisi tanah dan hasil uji sondir."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "Apakah ada garansi untuk pekerjaan bore pile?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Ya. Kami memberikan garansi untuk pekerjaan pondasi sesuai ketentuan. Jika ada masalah yang disebabkan oleh pelaksanaan kami, tim kami siap ganti rugi dan memperbaiki tanpa biaya tambahan."
-            }
-        }
-    ]
-}
-</script>
+<script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Mana yang lebih kuat, bore pile atau strauss pile?","acceptedAnswer":{"@type":"Answer","text":"Bore pile jauh lebih kuat. Bore pile mampu menahan beban hingga 200+ ton dengan kedalaman 30 meter, sedangkan strauss pile hanya 10-30 ton dengan kedalaman 10 meter. Untuk bangunan bertingkat atau beban berat, bore pile adalah pilihan yang tepat."}},{"@type":"Question","name":"Apakah strauss pile bisa untuk rumah 2 lantai?","acceptedAnswer":{"@type":"Answer","text":"Bisa, dengan catatan. Strauss pile bisa digunakan untuk rumah 2 lantai jika kondisi tanah sudah keras di kedalaman 5-8 meter dan beban bangunan tidak terlalu berat. Namun untuk hasil lebih aman, kami sarankan bore pile untuk rumah 2 lantai."}},{"@type":"Question","name":"Berapa perbedaan harga bore pile dan strauss pile?","acceptedAnswer":{"@type":"Answer","text":`Harga bore pile Rp${mesinPrice.toLocaleString('id-ID')} - 400.000/m (tergantung diameter), harga tersebut untuk pengeboran, perakitan besi, dan pengecoran saja (belum termasuk material dan biaya tambahan lainnya), sedangkan strauss pile Rp${manualPrice.toLocaleString('id-ID')} - 100.000/m. Perbedaan harga sekitar 50-70% lebih murah untuk strauss pile, tetapi dengan kapasitas beban yang lebih rendah.`}},{"@type":"Question","name":"Apakah bore pile bisa dikerjakan di gang sempit?","acceptedAnswer":{"@type":"Answer","text":"Tidak bisa. Bore pile membutuhkan akses jalan yang cukup lebar untuk mobilisasi alat berat seperti mini crane. Untuk area gang sempit, strauss pile adalah solusi yang tepat karena mobilisasi alatnya lebih fleksibel."}},{"@type":"Question","name":"Berapa kedalaman maksimal bore pile dan strauss pile?","acceptedAnswer":{"@type":"Answer","text":"Bore pile: hingga 30 meter (mini crane). Strauss pile: hingga 10 meter (manual). Kedalaman yang dibutuhkan tergantung pada kondisi tanah dan hasil uji sondir."}},{"@type":"Question","name":"Apakah ada garansi untuk pekerjaan bore pile?","acceptedAnswer":{"@type":"Answer","text":"Ya. Kami memberikan garansi untuk pekerjaan pondasi sesuai ketentuan. Jika ada masalah yang disebabkan oleh pelaksanaan kami, tim kami siap ganti rugi dan memperbaiki tanpa biaya tambahan."}}]})}></script>
 
 </BaseLayout>

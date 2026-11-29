@@ -54,8 +54,8 @@ const seoDesc = pageData.descriptionTemplate.replace('{mesin}', mesinPrice).repl
 
 const currentMesin = pricing.mesin.find(p => p.diameter === pageData.diameterNum);
 const currentManual = pricing.manual.find(p => p.diameter === pageData.diameterNum);
-const pLow = currentMesin ? currentMesin.price : (currentManual ? currentManual.price : 260000);
-const pHigh = currentMesin ? (currentMesin.maxPrice || currentMesin.price) : pLow;
+const pLow = (currentMesin && currentMesin.price > 0) ? currentMesin.price : ((currentManual && currentManual.price > 0) ? currentManual.price : 260000);
+const pHigh = (currentMesin && (currentMesin.maxPrice || currentMesin.price) > 0) ? (currentMesin.maxPrice || currentMesin.price) : pLow;
 const productLd = JSON.stringify(makeProductSchema({
     name: `Jasa & Harga Bore Pile Diameter ${pageData.diameter}`,
     description: seoDesc,
@@ -278,11 +278,13 @@ const productLd = JSON.stringify(makeProductSchema({
                                     <img src={project.image} onerror={`this.src='${project.imageFallback}'; this.onerror=null;`}
                                          alt={project.imageAlt} 
                                          loading="lazy"
+                                         width="800" height="600"
                                          data-lightbox>
                                 ) : (
-                                    <img src={project.image} 
-                                         alt={project.imageAlt} 
+                                    <img src={project.image}
+                                         alt={project.imageAlt}
                                          loading="lazy"
+                                         width="800" height="600"
                                          data-lightbox>
                                 )}
                                 <div class="project-caption">{project.caption}</div>

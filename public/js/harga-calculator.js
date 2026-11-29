@@ -417,7 +417,7 @@ if (estimationTime) {
         const order = orderInfo ? orderInfo.textContent : '';
 
         const pesan = 'Halo Agung Perkasa,%0A%0A' +
-            'Saya mau tanya soal bore pile diameter 30cm.%0A%0A' +
+            'Saya mau tanya soal bore pile diameter ' + diameter + 'cm.%0A%0A' +
             'Spesifikasi:%0A' +
             '- Alat: ' + alatName + '%0A' +
             '- Diameter: ' + diameter + ' cm%0A' +

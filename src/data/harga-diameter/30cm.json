@@ -100,19 +100,19 @@
       "specs": "Bore pile mesin mini crane Ø30cm, kedalaman 13m, 24 titik",
       "costCalc": "13m × Rp125.000 × 24 = <strong class=\"price-total\">Rp39.000.000</strong>",
       "mobilization": "Rp3.000.000",
-      "total": "<strong class=\"price-total\">Rp37.560.000</strong>",
+      "total": "<strong class=\"price-total\">Rp42.000.000</strong>",
       "time": "5-7 hari kerja"
     },
     {
       "title": "Rumah 1 Lantai di Pondok Pinang",
-      "image": "/imgs/strauss-pile-pondok-pinang.webp",
+      "image": "/imgs/hasil-lubang-borepile.webp",
       "imageFallback": "/imgs/borepile-depok.webp",
       "imageAlt": "Proses bore pile manual pakai tenaga manusia (strauss pile) di Pondok Pinang, Jakarta Selatan",
       "caption": "Bore Pile manual di Pondok Pinang, Jakarta Selatan",
       "specs": "Strauss pile (bore pile manual) Ø30cm, kedalaman 6m, 19 titik",
-      "costCalc": "6m × Rp80.000 × 19 = <strong class=\"price-total\">Rp9.120.000</strong>",
+      "costCalc": "6m × Rp100.000 × 19 = <strong class=\"price-total\">Rp11.400.000</strong>",
       "mobilization": "Rp1.000.000",
-      "total": "<strong class=\"price-total\">Rp10.120.000</strong>",
+      "total": "<strong class=\"price-total\">Rp12.400.000</strong>",
       "time": "7-9 hari kerja"
     }
   ],

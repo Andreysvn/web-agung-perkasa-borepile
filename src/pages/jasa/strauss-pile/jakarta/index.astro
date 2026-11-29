@@ -14,13 +14,13 @@ const mesinPriceStr = mesinPrice.toLocaleString('id-ID');
 
 const orgLd = JSON.stringify(organizationSchema());
 
-const localBusinessLd = JSON.stringify(localBusinessSchema({
+const localBusinessOverride = {
     "description": `Jasa Strauss Pile (bore pile manual) Jakarta. Harga mulai Rp${manualPriceStr}/m. Solusi lahan sempit & padat penduduk. Melayani seluruh Jakarta.`,
     "priceRange": `Rp${manualPriceStr} - Rp${mesinPriceStr}`,
     "areaServed": [
             { "@type": "City", "name": "Jakarta" }
         ]
-}));
+};
 
 const maxManualPrice = pricing.manual[pricing.manual.length - 1]?.price || 120000;
 const productLd = JSON.stringify(makeProductSchema({
@@ -36,8 +36,8 @@ const productLd = JSON.stringify(makeProductSchema({
 }));
 ---
 
-<BaseLayout title={`Jasa & Harga Strauss Pile Jakarta 2026 (Manual) | Mulai Rp${manualPriceStr}`}
-    description={`Jasa Strauss Pile (bore pile manual) Jakarta 2026. Harga mulai Rp${manualPriceStr}/m. Solusi pondasi untuk lahan sempit & gang padat. Konsultasi gratis. Melayani seluruh Jakarta.`}
+<BaseLayout disableGlobalJs={true} localBusinessOverride={localBusinessOverride} title={`Jasa & Harga Strauss Pile Jakarta 2026 (Manual) | Mulai Rp${manualPriceStr}`}
+    description={`Jasa Strauss Pile (bore pile manual) Jakarta 2026 mulai Rp${manualPriceStr}/m. Solusi pondasi lahan sempit & gang padat. Konsultasi gratis.`}
     bodyClass="services">
     <Fragment slot="head">
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -57,17 +57,12 @@ const productLd = JSON.stringify(makeProductSchema({
         <meta name="geo.placename" content="Jakarta">
         
         <link rel="dns-prefetch" href="https://www.googletagmanager.com">
-        <script is:inline src="https://analytics.ahrefs.com/analytics.js" data-key="F3ndI7tGSH1XWvznEXqZgQ" defer></script>
         
         <link rel="stylesheet" href="/css/borepile-kota.css">
-        <script type="application/ld+json" set:html={orgLd}></script>
-        <script type="application/ld+json" set:html={localBusinessLd}></script>
         <script type="application/ld+json" set:html={productLd}></script>
     </Fragment>
 
-    <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
     
-    <main id="main-content">
         <div class="blog-container">
             <!-- ===== BREADCRUMB ===== -->
             <nav class="breadcrumb" aria-label="Breadcrumb navigasi">
@@ -155,12 +150,15 @@ const productLd = JSON.stringify(makeProductSchema({
                 </div>
             </section>
 
+            <script define:vars={{ pricing }}>
+                window.__PRICING__ = pricing;
+            </script>
             <script is:inline src="/js/borepile-kota.js" defer></script>
 
             <!-- ===== TABEL HARGA ===== -->
             <section aria-labelledby="table-heading">
                 <h2 id="table-heading" class="section-heading">Tabel Harga Strauss Pile Jakarta 2026</h2>
-                <p>Harga di bawah ini merupakan tarif <strong>jasa pengeboran saja</strong> (termasuk tenaga bor, perakitan besi SNI, dan pengecoran). Material beton (readymix) dan besi tulangan disediakan oleh pemilik proyek atau bisa dipesan secara *All-In* kepada kami.</p>
+                <p>Harga di bawah ini merupakan tarif <strong>jasa pengeboran saja</strong> (termasuk tenaga bor, perakitan besi SNI, dan pengecoran). Material beton (readymix) dan besi tulangan disediakan oleh pemilik proyek atau bisa dipesan secara <em>All-In</em> kepada kami.</p>
 
                 <div class="table-responsive">
                     <table class="price-table">
@@ -250,7 +248,7 @@ const productLd = JSON.stringify(makeProductSchema({
                     <div class="faq-item">
                         <button class="faq-question">Berapa biaya pengiriman alat Strauss Pile ke Jakarta?<FaIcon class="fas fa-chevron-down" /></button>
                         <div class="faq-answer">
-                            <p>Biaya mobilisasi alat manual berkisar antara Rp 1.000.000 hingga Rp 1.500.000 tergantung wilayah (Jakarta Pusat/Utara lebih murah karena dekat dengan *basecamp* kami).</p>
+                            <p>Biaya mobilisasi alat manual berkisar antara Rp 1.000.000 hingga Rp 1.500.000 tergantung wilayah (Jakarta Pusat/Utara lebih murah karena dekat dengan <em>basecamp</em> kami).</p>
                         </div>
                     </div>
                     <div class="faq-item">
@@ -273,7 +271,7 @@ const productLd = JSON.stringify(makeProductSchema({
                         <article class="article-card">
                             <a href="/artikel/bore-pile-vs-strauss-pile/" class="article-link">
                                 <div class="article-image">
-                                    <img src="/imgs/borepile-dekat-dinding.webp" alt="Bore pile mini crane di sebelah dinding (hampir menyentuh dinding)" loading="lazy">
+                                    <img src="/imgs/borepile-dekat-dinding.webp" alt="Bore pile mini crane di sebelah dinding (hampir menyentuh dinding)" loading="lazy" width="400" height="400">
                                     <span class="article-category">Perbandingan</span>
                                 </div>
                                 <div class="article-content">
@@ -289,7 +287,7 @@ const productLd = JSON.stringify(makeProductSchema({
                         <article class="article-card">
                             <a href="/harga/bore-pile/30cm/" class="article-link">
                                 <div class="article-image">
-                                    <img src="/imgs/hasil-lubang-borepile.webp" alt="Hasil lubang bore pile diameter 30cm yang sudah dimasukan tulangan besi struktur pondasi" loading="lazy">
+                                    <img src="/imgs/hasil-lubang-borepile.webp" alt="Hasil lubang bore pile diameter 30cm yang sudah dimasukan tulangan besi struktur pondasi" loading="lazy" width="597" height="690">
                                     <span class="article-category">Harga</span>
                                 </div>
                                 <div class="article-content">
@@ -305,7 +303,7 @@ const productLd = JSON.stringify(makeProductSchema({
                         <article class="article-card">
                             <a href="/artikel/borepile-vs-tiang-pancang/" class="article-link">
                                 <div class="article-image">
-                                    <img src="/imgs/borepile-pik.webp" alt="Alat bore pile mini crane dan tiang pancang bersebelahan di Lokasi Proyek PIK, Jakarta Utara" loading="lazy">
+                                    <img src="/imgs/borepile-pik.webp" alt="Alat bore pile mini crane dan tiang pancang bersebelahan di Lokasi Proyek PIK, Jakarta Utara" loading="lazy" width="1200" height="1599">
                                     <span class="article-category">Perbandingan & Tips</span>
                                 </div>
                                 <div class="article-content">
@@ -345,7 +343,6 @@ const productLd = JSON.stringify(makeProductSchema({
                 <a href="/harga/bore-pile-2026/">Harga Bore Pile 2026</a> 
             </div>
         </div>
-    </main>
 
     <!-- ===== MAPS ===== -->
     <div class="maps-container">
@@ -390,14 +387,11 @@ const productLd = JSON.stringify(makeProductSchema({
 
     
     
-    <button class="scroll-top" id="scrollTop" aria-label="Kembali ke atas"><FaIcon class="fas fa-arrow-up" /></button>
 
     <!-- ===== SCHEMA MARKUP ===== -->
     <!-- Organization -->
-    <script type="application/ld+json" set:html={orgLd} />
 
     <!-- LocalBusiness -->
-    <script type="application/ld+json" set:html={localBusinessLd} />
 
     <!-- Breadcrumb -->
     <script type="application/ld+json">

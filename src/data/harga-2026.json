@@ -195,9 +195,9 @@
         "caption": "Bore Pile mini crane di Pulo Gadung, Jakarta Timur",
         "title": "Rumah 2 Lantai di Jakarta Timur",
         "specs": "Bore pile mesin mini crane diameter 30cm, kedalaman 12m, 27 titik",
-        "costCalc": "12m x Rp120.000 x 27 = <strong class=\"price-total\">Rp38.880.000</strong>",
+        "costCalc": "12m x Rp125.000 x 27 = <strong class=\"price-total\">Rp40.500.000</strong>",
         "mobilization": "Rp3.000.000",
-        "total": "<strong class=\"price-total\">Rp41.880.000</strong>",
+        "total": "<strong class=\"price-total\">Rp43.500.000</strong>",
         "time": "5-7 hari kerja"
       },
       {
@@ -206,21 +206,21 @@
         "caption": "Bore Pile mini crane di Meruya, Jakarta Barat",
         "title": "Ruko di Meruya, Jakarta Barat",
         "specs": "Bore pile mesin mini crane diameter 40cm, kedalaman 12m, 20 titik",
-        "costCalc": "12m x Rp135.000 x 20 = <strong class=\"price-total\">Rp32.400.000</strong>",
+        "costCalc": "12m x Rp140.000 x 20 = <strong class=\"price-total\">Rp33.600.000</strong>",
         "mobilization": "Rp3.000.000",
-        "total": "<strong class=\"price-total\">Rp35.400.000</strong>",
+        "total": "<strong class=\"price-total\">Rp36.600.000</strong>",
         "time": "5-7 hari kerja"
       },
       {
-        "img": "/imgs/strauss-pile-pondok-pinang.webp",
+        "img": "/imgs/hasil-lubang-borepile.webp",
         "fallback": "/imgs/borepile-depok.webp",
         "alt": "Proses bore pile manual pakai tenaga manusia (strauss pile)",
         "caption": "Bore Pile manual di area terbatas",
         "title": "Rumah 1 Lantai (Manual) di Jakarta Selatan",
         "specs": "Strauss pile (bore pile manual) diameter 30cm, kedalaman 6m, 19 titik",
-        "costCalc": "6m x Rp80.000 x 19 = <strong class=\"price-total\">Rp9.120.000</strong>",
+        "costCalc": "6m x Rp100.000 x 19 = <strong class=\"price-total\">Rp11.400.000</strong>",
         "mobilization": "Rp1.000.000",
-        "total": "<strong class=\"price-total\">Rp10.120.000</strong>",
+        "total": "<strong class=\"price-total\">Rp12.400.000</strong>",
         "time": "7-9 hari kerja"
       }
     ],

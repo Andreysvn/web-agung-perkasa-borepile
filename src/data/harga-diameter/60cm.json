@@ -10,8 +10,8 @@
   "heroAlt": "Proses pengeboran bore pile diameter 60cm untuk proyek hotel di Jakarta",
   "heroCaption": "Bore pile diameter 60cm untuk proyek hotel dan gedung 4-5 lantai",
   "heroText": "<strong>Bore pile diameter 60cm</strong> adalah ukuran yang sangat populer untuk bangunan komersial skala menengah seperti <strong>hotel 3-4 lantai, gedung perkantoran 4-5 lantai, rumah sakit, dan pusat perbelanjaan</strong> di Jakarta dan seluruh Pulau Jawa. \n                    Dengan daya dukung mencapai 60-85 ton per titik, diameter 60cm menjadi pilihan ideal untuk proyek-proyek yang membutuhkan pondasi kokoh dengan budget yang masih terkontrol. Kalkulator ini dibuat untuk menghitung estimasi <strong>total biaya</strong> jasa borepile diameter 60cm dengan metode mesin maupun manual (Strauss Pile).",
-  "descriptionTemplate": "Harga bore pile diameter 60cm terbaru 2026 seluruh Pulau Jawa. Mesin mulai Rp{mesin}/m. Kalkulator estimasi biaya proyek hotel 3-4 lantai. Konsultasi gratis.",
-  "localBusinessDescTemplate": "Jasa bore pile diameter 60cm terpercaya dengan pengalaman lebih dari 10 tahun. Harga bore pile mesin mulai Rp{mesin}/m untuk hotel dan gedung 4-5 lantai.",
+  "descriptionTemplate": "Harga bore pile 60cm 2026 seluruh Jawa. Pondasi kokoh untuk hotel & gedung bertingkat + kalkulator estimasi biaya gratis.",
+  "localBusinessDescTemplate": "Jasa bore pile diameter 60cm terpercaya dengan pengalaman lebih dari 10 tahun untuk hotel dan gedung 4-5 lantai. Konsultasi gratis.",
   "defaultDiameter": 60,
   "priceTableNote": "Berikut <strong>harga JASA PENGEBORAN SAJA</strong> (belum termasuk material beton & besi) untuk wilayah Jakarta dan sekitarnya. Untuk diameter 60cm, pengerjaan bisa menggunakan mesin maupun manual tergantung kondisi lokasi proyek.",
   "mesinHighlight": {
@@ -92,19 +92,19 @@
   "projects": [
     {
       "title": "Hotel 4 Lantai di Jakarta Barat",
-      "image": "/imgs/borepile-gedung-jakarta-barat.webp",
+      "image": "/imgs/bore-pile-rumah-green-mansion-jakarta-barat-agung-perkasa.webp",
       "imageFallback": "/imgs/borepile-gedung-universitas-paramadina.webp",
       "imageAlt": "Pengeboran bore pile mini crane diameter 60cm untuk hotel 4 lantai di Jakarta Barat",
       "caption": "Bore Pile mini crane untuk hotel 4 lantai di Jakarta Barat",
       "specs": "Bore pile mesin mini crane Ø60cm, kedalaman 18m, 40 titik",
-      "costCalc": "18m × RpHubungi Kami × 40 = <strong class=\"price-total\">Rp172.800.000</strong>",
+      "costCalc": "18m × Hubungi Kami × 40 = <strong class=\"price-total\">Rp172.800.000</strong>",
       "mobilization": "Rp3.000.000",
       "total": "<strong class=\"price-total\">Rp175.800.000</strong>",
       "time": "14-18 hari kerja"
     },
     {
       "imageOnly": true,
-      "image": "/imgs/strauss-pile-pondok-pinang.webp",
+      "image": "/imgs/hasil-lubang-borepile.webp",
       "imageFallback": "/imgs/borepile-depok.webp",
       "imageAlt": "Proses bore pile manual (strauss pile) di Pondok Pinang, Jakarta Selatan",
       "caption": "Bore Pile manual di Pondok Pinang, Jakarta Selatan"
@@ -200,7 +200,7 @@
     "heading": "Dokumentasi proyek bore pile diameter 60cm:",
     "items": [
       {
-        "image": "/imgs/borepile-gedung-jakarta-barat.webp",
+        "image": "/imgs/bore-pile-rumah-green-mansion-jakarta-barat-agung-perkasa.webp",
         "imageFallback": "/imgs/borepile-gedung-universitas-paramadina.webp",
         "imageAlt": "Proyek bore pile mini crane diameter 60cm untuk hotel 4 lantai di Jakarta Barat",
         "label": "Jakarta Barat",
@@ -262,7 +262,7 @@
     },
     {
       "q": "Berapa biaya total bore pile 60cm untuk hotel 4 lantai?",
-      "a": "Untuk hotel 4 lantai dengan luas 400-800m², biasanya membutuhkan <strong>25-40 titik</strong> bore pile diameter 60cm dengan kedalaman 15-20 meter. Estimasi biaya jasa bor (belum termasuk material):</p><ul><li><strong>Mesin (Mini Crane):</strong> RpHubungi Kami/m × 15m × 30 titik = <strong>estimasi RpHubungi Kami/m × 450m</strong> + mobilisasi Rp2-3jt</li></ul><p>Gunakan <a href=\"#calculator-heading\">kalkulator di atas</a> untuk menghitung estimasi biaya proyek Anda secara lebih akurat."
+      "a": "Untuk hotel 4 lantai dengan luas 400-800m², biasanya membutuhkan <strong>25-40 titik</strong> bore pile diameter 60cm dengan kedalaman 15-20 meter. Hubungi tim kami untuk estimasi biaya jasa bor Ø60cm sesuai gambar kerja dan data sondir (belum termasuk material &amp; mobilisasi Rp2-3jt).</p><p>Gunakan <a href=\"#calculator-heading\">kalkulator di atas</a> untuk menghitung estimasi biaya proyek Anda secara lebih akurat."
     }
   ],
   "internalLinks": [

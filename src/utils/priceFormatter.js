@@ -1,6 +1,6 @@
 import pricing from '../data/harga.json';
 
-const mesinMulai = pricing.mesin.find(item => item.price > 0)?.price || 120000;
+const mesinMulai = pricing.mesin.find(item => item.price > 0)?.price || 125000;
 const manualMulai = pricing.manual.find(item => item.price > 0)?.price || 75000;
 
 export function formatPrices(text) {

@@ -1,7 +1,7 @@
 ---
 import pricing from '../../../data/harga.json';
 const manualPrice = pricing.manual.find(i => i.price > 0)?.price || 75000;
-const mesinPrice = pricing.mesin.find(i => i.price > 0)?.price || 120000;
+const mesinPrice = pricing.mesin.find(i => i.price > 0)?.price || 125000;
 
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import config from '../../../data/config.json';
@@ -19,7 +19,7 @@ const orgLd = JSON.stringify(organizationSchema({
 }));
 ---
 
-<BaseLayout title="Strauss Pile Manual untuk Pondasi Ekonomis"
+<BaseLayout disableGlobalJs={true} title="Strauss Pile Manual untuk Pondasi Ekonomis"
     description="Strauss pile manual untuk pondasi ekonomis. Diameter 20-40cm, kedalaman hingga 10m. Cocok untuk rumah tinggal, proyek kecil, dan area sempit."
     bodyClass="services">
     <Fragment slot="head">
@@ -46,8 +46,6 @@ const orgLd = JSON.stringify(organizationSchema({
 
     <!-- Preconnect & DNS Prefetch -->
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
-    <!-- Ahrefs Analytics -->
-    <script is:inline src="https://analytics.ahrefs.com/analytics.js" data-key="F3ndI7tGSH1XWvznEXqZgQ" defer></script>
 
     <!-- CSS EKSTERNAL -->
     <link rel="stylesheet" href="/css/harga.css">
@@ -58,28 +56,8 @@ const orgLd = JSON.stringify(organizationSchema({
     </Fragment>
 
 
-    <!-- Google Tag Manager -->
-    <script is:inline>
-let gtmLoaded = false;
-function loadGTM() {
-  if (gtmLoaded) return;
-  gtmLoaded = true;
-  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":
-  new Date().getTime(),event:"gtm.js"});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!="dataLayer"?"&l="+l:"";j.async=true;j.src=
-  "https://www.googletagmanager.com/gtm.js?id="+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,"script","dataLayer","GTM-P6GBTKJB");
-}
-window.addEventListener("scroll", loadGTM, {once: true});
-window.addEventListener("mousemove", loadGTM, {once: true});
-window.addEventListener("touchstart", loadGTM, {once: true});
-setTimeout(loadGTM, 3500);
-</script>
-    <!-- End Google Tag Manager -->
 
-    <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
 
-    <main id="main-content">
         <div class="blog-container">
             <!-- ===== BREADCRUMB ===== -->
             <nav class="breadcrumb" aria-label="Breadcrumb navigasi">
@@ -105,7 +83,7 @@ setTimeout(loadGTM, 3500);
 
                 <h2>Apa Itu Strauss Pile?</h2>
                 <figure>
-                    <img class="blog-image" src="/imgs/strauss-pile-asli-2.jpg" alt="Pekerjaan strauss pile manual di halaman rumah untuk pondasi tambahan" loading="lazy" decoding="async">
+                    <img class="blog-image" src="/imgs/strauss-pile-asli-2.jpg" alt="Pekerjaan strauss pile manual di halaman rumah untuk pondasi tambahan" loading="lazy" decoding="async" width="768" height="1024">
                     <figcaption class="blog-image-caption">Proses pengeboran manual (Strauss Pile) sangat ramah lingkungan, tidak merusak taman, dan minim kotoran.</figcaption>
                 </figure>
                 <p><strong>Strauss pile</strong> adalah metode pembuatan pondasi dengan cara pengeboran manual menggunakan tenaga manusia. Berbeda dengan bore pile yang menggunakan mesin, strauss pile mengandalkan <strong>2-3 orang pekerja</strong> yang memutar alat bor khusus secara manual untuk melubangi tanah. Metode ini sudah terbukti handal selama puluhan tahun untuk proyek-proyek skala kecil hingga menengah.</p>
@@ -113,7 +91,7 @@ setTimeout(loadGTM, 3500);
 
                 <h2>Spesifikasi Teknis</h2>
                 <figure>
-                    <img class="blog-image" src="/imgs/hasil-lubang-borepile.webp" alt="Hasil lubang strauss pile yang sudah siap untuk pengecoran" loading="lazy" decoding="async">
+                    <img class="blog-image" src="/imgs/hasil-lubang-borepile.webp" alt="Hasil lubang strauss pile yang sudah siap untuk pengecoran" loading="lazy" decoding="async" width="597" height="690">
                     <figcaption class="blog-image-caption">Hasil lubang strauss pile yang sudah siap dimasukkan tulangan.</figcaption>
                 </figure>
                 <ul>
@@ -270,23 +248,13 @@ setTimeout(loadGTM, 3500);
 
             </div>
         </div>
-    </main>
 
     <!-- ===== WHATSAPP FLOAT & SCROLL TOP ===== -->
-    <a href={`https://wa.me/${config.company.whatsapp}?text=Halo%20Pak%2C%20Saya%20dari%20website%20ingin%20konsultasi%20tentang%20strauss%20pile%20untuk%20proyek%20saya.`}
-       class="whatsapp-float"
-       target="_blank"
-       rel="noopener noreferrer"
-       aria-label="Chat konsultasi melalui WhatsApp">
-       <FaIcon class="fab fa-whatsapp" />
-    </a>
 
-    <button class="scroll-top" id="scrollTop" aria-label="Kembali ke atas"><FaIcon class="fas fa-arrow-up" /></button>
 
     <!-- ===== SCHEMA MARKUP ===== -->
 
     <!-- ORGANIZATION SCHEMA -->
-    <script type="application/ld+json" set:html={orgLd} />
 
     <!-- BREADCRUMB SCHEMA -->
     <script type="application/ld+json">
@@ -319,89 +287,7 @@ setTimeout(loadGTM, 3500);
     <!-- ARTICLE SCHEMA -->
     <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"Article","headline":"Strauss Pile Manual: Solusi Pondasi Ekonomis untuk Rumah Tinggal dan Proyek Kecil","description":"Strauss pile manual untuk pondasi ekonomis. Diameter 20-40cm, kedalaman hingga 10m. Cocok untuk rumah tinggal, proyek kecil, dan area sempit.","image":"https://agungperkasaborepile.com/imgs/borepile-pondasi-rumah.jpg","author":{"@type":"Organization","name":"Agung Perkasa Borepile"},"publisher":{"@type":"Organization","name":"Agung Perkasa Borepile","logo":{"@type":"ImageObject","url":"https://agungperkasaborepile.com/imgs/logo-agung-perkasa-transparan.png"}},"datePublished":"2026-08-30","dateModified":config.lastUpdated,"mainEntityOfPage":{"@type":"WebPage","@id":"https://agungperkasaborepile.com/alat/strauss-pile/"}})}></script>
 
-    <!-- LOCAL BUSINESS SCHEMA -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "Agung Perkasa Borepile",
-        "image": "https://agungperkasaborepile.com/imgs/logo-agung-perkasa-transparan.png",
-        "description": "Jasa bore pile terpercaya dengan pengalaman lebih dari 10 tahun. Menyediakan mesin mini crane, gawangan, dan strauss pile.",
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Jl. Sunter Muara II, RT.17/RW.05, Sunter Agung",
-            "addressLocality": "Jakarta Utara",
-            "addressRegion": "DKI Jakarta",
-            "postalCode": "14350",
-            "addressCountry": "ID"
-        },
-        "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": "-6.1493743",
-            "longitude": "106.8534975"
-        },
-        "url": "https://agungperkasaborepile.com/",
-        "telephone": "+6285710277854",
-        "priceRange": "Rp{manualPrice.toLocaleString('id-ID')} - Rp350.000",
-        "openingHours": "Mo-Su 07:00-23:00",
-        "areaServed": [
-            { "@type": "City", "name": "Jakarta" },
-            { "@type": "City", "name": "Bekasi" },
-            { "@type": "City", "name": "Depok" },
-            { "@type": "City", "name": "Tangerang" },
-            { "@type": "City", "name": "Bogor" }
-        ]
-    }
-    </script>
-
     <!-- FAQ SCHEMA -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            {
-                "@type": "Question",
-                "name": "Apakah strauss pile bisa untuk rumah 2 lantai?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Bisa, dengan catatan. Strauss pile bisa digunakan untuk rumah 2 lantai jika kondisi tanah sudah keras di kedalaman 5-8 meter dan beban bangunan tidak terlalu berat. Namun untuk hasil lebih aman, kami sarankan bore pile mesin."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Berapa biaya strauss pile per meter?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Harga strauss pile berkisar Rp{manualPrice.toLocaleString('id-ID')} - Rp100.000 per meter (belum termasuk material beton dan tulangan). Biaya ini jauh lebih murah dibanding bore pile mesin."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Berapa kedalaman maksimal strauss pile?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Hingga 6 meter (tergantung kekerasan tanah). Strauss pile manual mampu menembus tanah hingga kedalaman 10 meter. Jika proyek membutuhkan kedalaman lebih, gunakan bore pile mesin."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Berapa lama waktu pengerjaan strauss pile?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Rata-rata 1-3 titik per hari, tergantung kedalaman dan kondisi tanah. Karena biaya operasional rendah, total biaya tetap lebih hemat dibanding mesin."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Apakah strauss pile bisa untuk tanah keras?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Bisa, tapi ada batasannya. Strauss pile bisa menembus tanah keras hingga kedalaman tertentu. Untuk tanah batu atau sangat keras di kedalaman dalam, dibutuhkan bore pile mesin."
-                }
-            }
-        ]
-    }
-    </script>
+    <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apakah strauss pile bisa untuk rumah 2 lantai?","acceptedAnswer":{"@type":"Answer","text":"Bisa, dengan catatan. Strauss pile bisa digunakan untuk rumah 2 lantai jika kondisi tanah sudah keras di kedalaman 5-8 meter dan beban bangunan tidak terlalu berat. Namun untuk hasil lebih aman, kami sarankan bore pile mesin."}},{"@type":"Question","name":"Berapa biaya strauss pile per meter?","acceptedAnswer":{"@type":"Answer","text":`Harga strauss pile berkisar Rp${manualPrice.toLocaleString('id-ID')} - Rp100.000 per meter (belum termasuk material beton dan tulangan). Biaya ini jauh lebih murah dibanding bore pile mesin.`}},{"@type":"Question","name":"Berapa kedalaman maksimal strauss pile?","acceptedAnswer":{"@type":"Answer","text":"Hingga 6 meter (tergantung kekerasan tanah). Strauss pile manual mampu menembus tanah hingga kedalaman 10 meter. Jika proyek membutuhkan kedalaman lebih, gunakan bore pile mesin."}},{"@type":"Question","name":"Berapa lama waktu pengerjaan strauss pile?","acceptedAnswer":{"@type":"Answer","text":"Rata-rata 1-3 titik per hari, tergantung kedalaman dan kondisi tanah. Karena biaya operasional rendah, total biaya tetap lebih hemat dibanding mesin."}},{"@type":"Question","name":"Apakah strauss pile bisa untuk tanah keras?","acceptedAnswer":{"@type":"Answer","text":"Bisa, tapi ada batasannya. Strauss pile bisa menembus tanah keras hingga kedalaman tertentu. Untuk tanah batu atau sangat keras di kedalaman dalam, dibutuhkan bore pile mesin."}}]})}></script>
 
 </BaseLayout>
