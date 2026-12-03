@@ -101,6 +101,10 @@ function resolveWebhookUrl() {
     }
     const localOverride = localStorage.getItem(WEBHOOK_OVERRIDE_KEY);
     if (localOverride && localOverride.trim()) return localOverride.trim();
+    const host = (typeof window !== 'undefined' && window.location && window.location.hostname) ? window.location.hostname : '';
+    if (/(^|\.)agungperkasaborepile\.com$/i.test(host)) {
+      return '/api/track';
+    }
   } catch (_) {}
   return typeof config.trackingWebhookUrl === 'string' ? config.trackingWebhookUrl.trim() : '';
 }
@@ -203,7 +207,6 @@ function getPageTopic(pathname) {
   if (path === '/alat/strauss-pile') return 'Strauss Pile Manual';
   if (path === '/alat') return 'Armada & Peralatan Bore Pile';
   if (path.startsWith('/galeri')) return 'Proyek & Galeri Bore Pile';
-  if (path === '/kebijakan-privasi') return 'Layanan Resmi Agung Perkasa Borepile';
 
   if (path.startsWith('/artikel/')) {
     const h1 = document.querySelector('h1')?.textContent?.trim();
@@ -250,14 +253,17 @@ function bootTracking() {
 
   const attribution = initAttribution();
   const webhookUrl = resolveWebhookUrl();
+  const usesEdgeProxy = typeof webhookUrl === 'string' && webhookUrl.indexOf('/api/track') !== -1;
   const sessionId = getOrCreateSessionId();
-  let cfState = readCachedCfTrace();
-  const cfTracePromise = (cfState.ip && cfState.ip !== '-')
+  let cfState = usesEdgeProxy ? { ip: '-', loc: '' } : readCachedCfTrace();
+  const cfTracePromise = usesEdgeProxy
     ? Promise.resolve(cfState)
-    : fetchCloudflareTrace(900).then((trace) => {
-        if (trace && trace.ip && trace.ip !== '-') cfState = trace;
-        return cfState;
-      });
+    : ((cfState.ip && cfState.ip !== '-')
+        ? Promise.resolve(cfState)
+        : fetchCloudflareTrace(900).then((trace) => {
+            if (trace && trace.ip && trace.ip !== '-') cfState = trace;
+            return cfState;
+          }));
   const path = window.location.pathname || '/';
   const topic = getPageTopic(path);
 
@@ -309,9 +315,9 @@ function bootTracking() {
         fetchKeepalive: (url, body) => fetch(url, {
           method: 'POST',
           body,
-          headers: { 'Content-Type': 'text/plain' },
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
           keepalive: true,
-          mode: 'no-cors',
+          mode: url.startsWith('/') ? 'same-origin' : 'no-cors',
         }),
       });
     } catch (_) {}
@@ -357,7 +363,7 @@ function bootTracking() {
         sendBeaconLog('LANDING');
       };
 
-      if (cfState && cfState.ip && cfState.ip !== '-') {
+      if (usesEdgeProxy || (cfState && cfState.ip && cfState.ip !== '-')) {
         flushLanding();
       } else {
         cfTracePromise.then(flushLanding);

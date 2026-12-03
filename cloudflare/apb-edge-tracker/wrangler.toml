@@ -1,0 +1,13 @@
+name = "apb-edge-tracker"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+account_id = "8e225043070947459c2ab13d00709ecb"
+
+routes = [
+  { pattern = "agungperkasaborepile.com/api/track*", zone_name = "agungperkasaborepile.com" },
+  { pattern = "www.agungperkasaborepile.com/api/track*", zone_name = "agungperkasaborepile.com" }
+]
+
+[vars]
+WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbx1sUciSIt0JHuFmwlxUw9S1DOPXYnuFZPBKIgDT3nOB-RnURiMDx3C1mRI7KqoUxa0cQ/exec"
+IP_MODE = "full"
