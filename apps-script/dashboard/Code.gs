@@ -274,10 +274,24 @@ function saveCrmLead(leadData) {
           formNotes[field] = input[field];
         }
       });
-      formNotes.operatorNotes = input.operatorNotes || formNotes.operatorNotes || '';
-      var leadGclid = input.gclid || prior.gclid || '';
+      formNotes.operatorNotes = Object.prototype.hasOwnProperty.call(leadData, 'operatorNotes')
+        ? input.operatorNotes
+        : (formNotes.operatorNotes || '');
+      var leadGclid = Object.prototype.hasOwnProperty.call(leadData, 'gclid')
+        ? input.gclid
+        : (prior.gclid || '');
       var linkedEventId = prior.linkedEventId || '';
-      if (!linkedEventId && leadGclid && !isDummyGclid_(leadGclid)) {
+      if (input.source !== 'ADS' && !leadGclid && linkedEventId) {
+        var oldEv = findRow_(tables.Events, 'eventId', linkedEventId);
+        if (oldEv) {
+          var oldEvRow = oldEv.values._row.slice();
+          oldEvRow[13] = '';
+          oldEvRow[14] = 'NEW';
+          writeRow_(tables.Events, oldEv.rowNumber, oldEvRow);
+        }
+        linkedEventId = '';
+      }
+      if (input.source === 'ADS' && !linkedEventId && leadGclid && !isDummyGclid_(leadGclid)) {
         for (var i = tables.Events.rows.length - 1; i >= 0; i--) {
           var ev = tables.Events.rows[i];
           if (ev.event === 'CLICK_WA' && ev.gclid === leadGclid && (!ev.linkedLeadId || ev.linkedLeadId === leadId)) {
@@ -291,6 +305,14 @@ function saveCrmLead(leadData) {
         }
       }
 
+      var savedDpTimestamp = input.dpTimestamp || prior.dpTimestamp || '';
+      var savedFinalVal = input.status === 'Selesai'
+        ? (input.finalServiceValue > 0 ? input.finalServiceValue : input.dealVal)
+        : (existing ? (prior.finalServiceValue || 0) : 0);
+      var savedCompletionTs = input.status === 'Selesai'
+        ? (input.completionTimestamp || prior.completionTimestamp || now)
+        : (input.completionTimestamp || prior.completionTimestamp || '');
+
       var row = [
         leadId,
         existing ? prior.createdAt : now,
@@ -300,13 +322,13 @@ function saveCrmLead(leadData) {
         input.loc,
         input.status,
         input.dealVal,
-        linkedEventId && leadGclid ? 'ADS' : input.source,
+        input.source,
         linkedEventId,
         leadGclid,
         input.dpVal,
-        prior.dpTimestamp || '',
-        prior.finalServiceValue || 0,
-        prior.completionTimestamp || '',
+        savedDpTimestamp,
+        savedFinalVal,
+        savedCompletionTs,
         prior.adsTransactionId || '',
         prior.conversionAction || '',
         prior.currency || 'IDR',
@@ -367,13 +389,142 @@ function linkEventToLead(eventId, leadId) {
 
       var leadRow = lead.values._row.slice();
       leadRow[9] = eventId;
-      if (event.values.gclid && !isDummyGclid_(event.values.gclid)) {
-        leadRow[10] = event.values.gclid;
+      var evGclid = String(event.values.gclid || '').trim();
+      var evNotes = parseNotes_(lead.values.notes);
+      if (!evNotes.campaign && event.values.utmCampaign) evNotes.campaign = String(event.values.utmCampaign);
+      if (!evNotes.keyword && event.values.utmTerm) evNotes.keyword = String(event.values.utmTerm);
+      if (!evNotes.page && event.values.page) evNotes.page = String(event.values.page);
+      leadRow[19] = JSON.stringify(evNotes);
+
+      if (evGclid && !isDummyGclid_(evGclid)) {
+        leadRow[10] = evGclid;
         leadRow[8] = 'ADS';
+        // Auto-queue offline conversion if lead already reached DP Masuk or Selesai before linking
+        var convState = {};
+        try { convState = parseConversionState_(leadRow[18]); } catch (_) { convState = {}; }
+        var txId = String(leadRow[15] || '') || 'TX-' + Utilities.getUuid();
+        var convAct = getConversionAction_(lead.values);
+        var leadStatus = String(leadRow[6] || '');
+        var dpAmount = Number(leadRow[11]) || 0;
+        var finalAmount = Number(leadRow[13]) || Number(leadRow[7]) || 0;
+        var leadView = leadToDashboard_(rowObject_(tables.Leads, leadRow));
+        if (leadStatus === 'DP Masuk' && dpAmount > 0 && !convState.initial) {
+          var dpTs = String(leadRow[12] || leadRow[1] || new Date().toISOString());
+          convState.initial = createConversionAction_({
+            type: 'INITIAL_DP',
+            milestone: 'DEPOSIT',
+            lead: leadView,
+            transactionId: txId,
+            conversionAction: convAct,
+            value: dpAmount,
+            occurredAt: isoString_(dpTs) || new Date().toISOString()
+          });
+          leadRow[12] = convState.initial.occurredAt;
+          leadRow[15] = txId;
+          leadRow[16] = convAct;
+          leadRow[17] = 'IDR';
+          leadRow[18] = JSON.stringify(convState);
+        } else if (leadStatus === 'Selesai' && finalAmount > 0) {
+          var compTs = isoString_(leadRow[14] || leadRow[1] || new Date().toISOString()) || new Date().toISOString();
+          if (!convState.initial && dpAmount > 0) {
+            var initTs = isoString_(leadRow[12] || leadRow[1] || compTs) || compTs;
+            convState.initial = createConversionAction_({
+              type: 'INITIAL_DP',
+              milestone: 'DEPOSIT',
+              lead: leadView,
+              transactionId: txId,
+              conversionAction: convAct,
+              value: dpAmount,
+              occurredAt: initTs
+            });
+          }
+          if (convState.initial && !convState.update) {
+            var upd = buildCompletionAction_(leadView, finalAmount, compTs);
+            upd.actionId = 'C-' + Utilities.getUuid();
+            var blk = adjustmentBlockReason_(convState.initial.occurredAt, compTs);
+            upd.status = blk ? 'BLOCKED' : 'PENDING';
+            if (blk) upd.blockedReason = blk;
+            convState.update = upd;
+          } else if (!convState.initial) {
+            convState.initial = createConversionAction_({
+              type: 'INITIAL_DP',
+              milestone: 'PROJECT_COMPLETION',
+              lead: leadView,
+              transactionId: txId,
+              conversionAction: convAct,
+              value: finalAmount,
+              occurredAt: compTs
+            });
+          }
+          leadRow[13] = finalAmount;
+          leadRow[14] = compTs;
+          leadRow[15] = txId;
+          leadRow[16] = convAct;
+          leadRow[17] = 'IDR';
+          leadRow[18] = JSON.stringify(convState);
+        }
+      } else {
+        var detectedSrc = classifyTrafficSource_(event.values);
+        if (detectedSrc && (!leadRow[8] || leadRow[8] === 'DIRECT')) {
+          leadRow[8] = detectedSrc;
+        }
       }
       writeRow_(tables.Leads, lead.rowNumber, leadRow);
       audit_(tables.Audit, actor, 'LINK_EVENT', 'EVENT', eventId, { leadId: leadId });
       return { ok: true, eventId: eventId, leadId: leadId };
+    });
+  });
+}
+
+function unlinkEventFromLead(eventId) {
+  return runApi_(function () {
+    var actor = assertOwner_();
+    if (!isBoundedString_(eventId, 128)) {
+      throw publicError_('ID event tidak valid.');
+    }
+    return withLock_(function () {
+      var tables = getTables_();
+      var event = findRow_(tables.Events, 'eventId', eventId);
+      if (event) {
+        var evRow = event.values._row.slice();
+        evRow[13] = '';
+        evRow[14] = 'NEW';
+        writeRow_(tables.Events, event.rowNumber, evRow);
+      }
+      tables.Leads.rows.forEach(function (lead, idx) {
+        if (String(lead.linkedEventId || '') === String(eventId)) {
+          var lRow = lead._row.slice();
+          lRow[9] = '';
+          writeRow_(tables.Leads, idx + 2, lRow);
+        }
+      });
+      audit_(tables.Audit, actor, 'UNLINK_EVENT', 'EVENT', eventId, {});
+      return { ok: true, eventId: eventId };
+    });
+  });
+}
+
+function deleteCrmLead(leadId) {
+  return runApi_(function () {
+    var actor = assertOwner_();
+    if (!isBoundedString_(leadId, 128)) {
+      throw publicError_('ID prospek tidak valid.');
+    }
+    return withLock_(function () {
+      var tables = getTables_();
+      var lead = findRow_(tables.Leads, 'leadId', leadId);
+      if (!lead) throw publicError_('Prospek tidak ditemukan atau sudah dihapus.');
+      tables.Events.rows.forEach(function (ev, idx) {
+        if (String(ev.linkedLeadId || '') === String(leadId)) {
+          var evRow = ev._row.slice();
+          evRow[13] = '';
+          evRow[14] = 'NEW';
+          writeRow_(tables.Events, idx + 2, evRow);
+        }
+      });
+      tables.Leads.sheet.deleteRow(lead.rowNumber);
+      audit_(tables.Audit, actor, 'DELETE_LEAD', 'LEAD', leadId, { name: lead.values.customerName });
+      return { ok: true, leadId: leadId };
     });
   });
 }
@@ -499,8 +650,9 @@ function getPendingAdsActions() {
     var tables = getTables_();
     var actions = [];
     tables.Leads.rows.forEach(function (row) {
-      if (!row.linkedEventId || isDummyGclid_(row.gclid)) return;
-      var state = parseConversionState_(row.conversionState);
+      if ((!row.linkedEventId && row.source !== 'ADS') || isDummyGclid_(row.gclid)) return;
+      var state = {};
+      try { state = parseConversionState_(row.conversionState); } catch (_) { return; }
       ['initial', 'update'].forEach(function (key) {
         var action = state[key];
         if (action && (action.status === 'PENDING' || action.status === 'BLOCKED') &&
@@ -526,7 +678,8 @@ function markAdsActionExported(actionId, exportedAt, operatorNote) {
       var tables = getTables_();
       for (var index = 0; index < tables.Leads.rows.length; index += 1) {
         var row = tables.Leads.rows[index];
-        var state = parseConversionState_(row.conversionState);
+        var state = {};
+        try { state = parseConversionState_(row.conversionState); } catch (_) { continue; }
         var matchKey = state.initial && state.initial.actionId === actionId
           ? 'initial'
           : (state.update && state.update.actionId === actionId ? 'update' : '');
@@ -587,15 +740,19 @@ function createConversionAction_(options) {
 }
 
 function assertAdsLead_(tables, lead) {
-  if (!lead.linkedEventId || isDummyGclid_(lead.gclid)) {
-    throw publicError_('Tautkan prospek ke klik WhatsApp ber-GCLID nyata sebelum menyiapkan konversi.');
+  if (isDummyGclid_(lead.gclid)) {
+    throw publicError_('Masukkan atau tautkan kode GCLID Google Ads yang valid sebelum menyiapkan konversi.');
   }
-  var event = findRow_(tables.Events, 'eventId', lead.linkedEventId);
-  if (!event || event.values.event !== 'CLICK_WA' ||
-      event.values.linkedLeadId !== lead.leadId ||
-      isDummyGclid_(event.values.gclid) ||
-      event.values.gclid !== lead.gclid) {
-    throw publicError_('Prospek belum terhubung ke event klik WhatsApp ber-GCLID yang valid.');
+  if (lead.linkedEventId) {
+    var event = findRow_(tables.Events, 'eventId', lead.linkedEventId);
+    if (!event || event.values.event !== 'CLICK_WA' ||
+        event.values.linkedLeadId !== lead.leadId ||
+        isDummyGclid_(event.values.gclid) ||
+        event.values.gclid !== lead.gclid) {
+      throw publicError_('Tautan event klik WhatsApp tidak sinkron dengan GCLID prospek.');
+    }
+  } else if (lead.source !== 'ADS') {
+    throw publicError_('Tautkan prospek ke klik WhatsApp ber-GCLID nyata sebelum menyiapkan konversi.');
   }
   return leadToDashboard_(lead);
 }
@@ -744,7 +901,10 @@ function validateLeadInput_(data) {
     source: cleanString_(data.source, 16),
     gclid: cleanString_(data.gclid, 512),
     dealVal: positiveOrZero_(data.dealVal, 'Nilai proyek'),
-    dpVal: positiveOrZero_(data.dpVal, 'Nilai DP')
+    dpVal: positiveOrZero_(data.dpVal, 'Nilai DP'),
+    dpTimestamp: cleanString_(data.dpTimestamp, 64),
+    finalServiceValue: positiveOrZero_(data.finalServiceValue, 'Nilai final proyek'),
+    completionTimestamp: cleanString_(data.completionTimestamp, 64)
   };
   if (!input.name || !input.phone || !input.service || !input.loc) {
     throw publicError_('Nama, WhatsApp, layanan, dan lokasi prospek wajib diisi.');
@@ -863,21 +1023,22 @@ function classifyTrafficSource_(event) {
 
   var utmSource = String(event.utmSource || '').trim().toLowerCase();
   var utmMedium = String(event.utmMedium || '').trim().toLowerCase();
-  var host = referrerHost_(event.referrer);
+  var rawRef = String(event.referrer || '').trim();
+  var host = referrerHost_(rawRef);
 
-  if (utmSource === 'google_maps' || utmSource === 'maps' || utmSource === 'gmb' || utmSource === 'googlemaps' || isGoogleMapsHost_(host)) return 'MAPS';
+  if (utmSource === 'google_maps' || utmSource === 'maps' || utmSource === 'gmb' || utmSource === 'googlemaps' || isGoogleMapsHost_(host, rawRef)) return 'MAPS';
 
   if (utmMedium === 'organic' && (!utmSource || isSearchEngineName_(utmSource))) return 'SEO';
 
   var paidMedium = /^(cpc|ppc|paid|paidsearch|paid-search)$/.test(utmMedium);
-  if (utmSource === 'google' && paidMedium) return 'ADS';
+  if ((utmSource === 'google' && paidMedium) || utmSource === 'google_ads' || utmSource === 'googleads' || utmSource === 'adwords') return 'ADS';
 
-  if (utmSource === 'instagram' || utmSource === 'ig' || isInstagramHost_(host)) return 'INSTAGRAM';
-  if (utmSource === 'facebook' || utmSource === 'fb' || isFacebookHost_(host)) return 'FACEBOOK';
-  if (utmSource === 'tiktok' || isTikTokHost_(host)) return 'TIKTOK';
-  if (utmSource === 'youtube' || isYouTubeHost_(host)) return 'YOUTUBE';
+  if (utmSource === 'instagram' || utmSource === 'ig' || utmSource === 'ig_ads' || isInstagramHost_(host)) return 'INSTAGRAM';
+  if (utmSource === 'facebook' || utmSource === 'fb' || utmSource === 'fb_ads' || utmSource === 'meta' || isFacebookHost_(host)) return 'FACEBOOK';
+  if (utmSource === 'tiktok' || utmSource === 'tt' || isTikTokHost_(host)) return 'TIKTOK';
+  if (utmSource === 'youtube' || utmSource === 'yt' || isYouTubeHost_(host)) return 'YOUTUBE';
   if (utmSource === 'whatsapp' || utmSource === 'wa' || isWhatsAppHost_(host)) return 'WHATSAPP';
-  if (utmSource === 'linkedin' || isLinkedInHost_(host)) return 'LINKEDIN';
+  if (utmSource === 'linkedin' || utmSource === 'in' || isLinkedInHost_(host)) return 'LINKEDIN';
   if (utmSource === 'olx' || isOlxHost_(host)) return 'OLX';
   if (utmSource === 'telegram' || utmSource === 'tg' || isTelegramHost_(host)) return 'TELEGRAM';
   if (utmSource === 'threads' || isThreadsHost_(host)) return 'THREADS';
@@ -888,22 +1049,37 @@ function classifyTrafficSource_(event) {
   );
   if (hasCampaign) return 'CAMPAIGN';
 
-  if (!host || host === 'agungperkasaborepile.com' || /\.agungperkasaborepile\.com$/.test(host)) return 'DIRECT';
-  if (isGoogleMapsHost_(host)) return 'MAPS';
+  var inAppSource = classifyInAppDevice_(event.device);
+  if (!host || host === 'agungperkasaborepile.com' || /\.agungperkasaborepile\.com$/.test(host)) {
+    return inAppSource || 'DIRECT';
+  }
+  if (isGoogleMapsHost_(host, rawRef)) return 'MAPS';
   if (isSearchEngineHost_(host)) return 'SEO';
-  return 'REFERRAL';
+  return inAppSource || 'REFERRAL';
 }
 
-function isGoogleMapsHost_(host) {
-  return /(^|\.)maps\.google\.[a-z.]+$/.test(host);
+function classifyInAppDevice_(device) {
+  var d = String(device || '').toLowerCase();
+  if (!d) return '';
+  if (d.indexOf('instagram in-app') !== -1) return 'INSTAGRAM';
+  if (d.indexOf('facebook in-app') !== -1) return 'FACEBOOK';
+  if (d.indexOf('tiktok in-app') !== -1) return 'TIKTOK';
+  if (d.indexOf('whatsapp in-app') !== -1) return 'WHATSAPP';
+  return '';
+}
+
+function isGoogleMapsHost_(host, rawRef) {
+  if (/(^|\.)maps\.google\.[a-z.]+$/.test(host) || /^maps\.app\.goo\.gl$/.test(host)) return true;
+  if (/(^|\.)google\.[a-z.]+$/.test(host) && /\/maps(\/|$|\?)/i.test(String(rawRef || ''))) return true;
+  return false;
 }
 
 function isInstagramHost_(host) {
-  return /(^|\.)instagram\.com$/.test(host);
+  return /(^|\.)instagram\.com$/.test(host) || /(^|\.)instagr\.am$/.test(host);
 }
 
 function isFacebookHost_(host) {
-  return /(^|\.)facebook\.com$/.test(host) || /(^|\.)fb\.com$/.test(host) || /(^|\.)messenger\.com$/.test(host);
+  return /(^|\.)facebook\.com$/.test(host) || /(^|\.)fb\.com$/.test(host) || /(^|\.)fb\.me$/.test(host) || /(^|\.)messenger\.com$/.test(host);
 }
 
 function isTikTokHost_(host) {
@@ -919,7 +1095,7 @@ function isWhatsAppHost_(host) {
 }
 
 function isLinkedInHost_(host) {
-  return /(^|\.)linkedin\.com$/.test(host);
+  return /(^|\.)linkedin\.com$/.test(host) || /(^|\.)lnkd\.in$/.test(host);
 }
 
 function isOlxHost_(host) {
@@ -931,11 +1107,32 @@ function isTelegramHost_(host) {
 }
 
 function isThreadsHost_(host) {
-  return /(^|\.)threads\.net$/.test(host);
+  return /(^|\.)threads\.net$/.test(host) || /(^|\.)threads\.com$/.test(host);
 }
 
 function referrerHost_(referrer) {
-  var match = /^https?:\/\/([^/?#]+)/i.exec(String(referrer || '').trim());
+  var raw = String(referrer || '').trim();
+  if (/^android-app:\/\//i.test(raw)) {
+    var pkg = raw.replace(/^android-app:\/\//i, '').split('/')[0].toLowerCase();
+    var appMap = {
+      'com.instagram.android': 'instagram.com',
+      'com.facebook.katana': 'facebook.com',
+      'com.facebook.lite': 'facebook.com',
+      'com.facebook.orca': 'messenger.com',
+      'com.zhiliaoapp.musically': 'tiktok.com',
+      'com.ss.android.ugc.trill': 'tiktok.com',
+      'com.google.android.youtube': 'youtube.com',
+      'com.whatsapp': 'whatsapp.com',
+      'com.whatsapp.w4b': 'whatsapp.com',
+      'org.telegram.messenger': 'telegram.org',
+      'com.linkedin.android': 'linkedin.com',
+      'com.google.android.apps.maps': 'maps.google.com',
+      'com.google.android.googlequicksearchbox': 'google.com',
+      'com.instagram.barcelona': 'threads.net'
+    };
+    return appMap[pkg] || '';
+  }
+  var match = /^https?:\/\/([^/?#]+)/i.exec(raw);
   if (!match) return '';
   return match[1].toLowerCase().replace(/:\d+$/, '').replace(/^www\./, '');
 }
@@ -998,7 +1195,11 @@ function isWithinRange_(value, from, to) {
   if (!from && !to) return true;
   var date = new Date(value);
   if (!isFinite(date.getTime())) return false;
-  return (!from || date.getTime() >= from.getTime()) && (!to || date.getTime() <= to.getTime());
+  var toTime = to ? to.getTime() : 0;
+  if (to && to.getUTCHours() === 0 && to.getUTCMinutes() === 0 && to.getUTCSeconds() === 0 && to.getUTCMilliseconds() === 0) {
+    toTime += 86399999;
+  }
+  return (!from || date.getTime() >= from.getTime()) && (!to || date.getTime() <= toTime);
 }
 
 function parseTimestamp_(value, name) {
@@ -1027,7 +1228,7 @@ function daysAgo_(value) {
 }
 
 function isDummyGclid_(value) {
-  return !value || value === '-' || /^SIM-/i.test(String(value));
+  return !value || value === '-' || /^SIM-/i.test(String(value)) || /SimulasiFraud/i.test(String(value));
 }
 
 function cleanString_(value, maxLength) {
@@ -1055,6 +1256,9 @@ function withLock_(callback) {
   var hasLock = false;
   try {
     hasLock = lock.tryLock(10000);
+    if (!hasLock) {
+      throw publicError_('Server sedang sibuk memproses permintaan lain. Silakan coba lagi.');
+    }
     return callback();
   } finally {
     if (hasLock) {
@@ -1191,6 +1395,13 @@ function deleteTrafficEvents(eventIds) {
       rowsToDelete.sort(function (a, b) { return b - a; });
       rowsToDelete.forEach(function (rowNumber) {
         tables.Events.sheet.deleteRow(rowNumber);
+      });
+      tables.Leads.rows.forEach(function (lead) {
+        if (idSet[String(lead.linkedEventId || '')]) {
+          var leadRow = lead._row.slice();
+          leadRow[9] = '';
+          writeRow_(tables.Leads, lead._rowNumber, leadRow);
+        }
       });
       audit_(tables.Audit, actor, 'DELETE_EVENTS', 'EVENT', ids.slice(0, 5).join(','), {
         deletedCount: rowsToDelete.length

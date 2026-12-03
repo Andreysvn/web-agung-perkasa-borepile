@@ -552,21 +552,20 @@
         const estimasi = estimationTime ? estimationTime.textContent : '-';
         const order = orderInfo ? orderInfo.textContent : '';
 
-        const pesan = 'Halo Agung Perkasa,%0A%0A' +
-            'Saya mau tanya soal bore pile.%0A%0A' +
-            'Spesifikasi:%0A' +
-            '- Alat: ' + alatName + '%0A' +
-            '- Diameter: ' + diameter + ' cm%0A' +
-            '- Kedalaman: ' + depth + ' m%0A' +
-            '- Jumlah titik: ' + points + ' titik%0A%0A' +
-            'Estimasi total: ' + total + '%0A' +
-            'Estimasi waktu: ' + estimasi + '%0A' +
-            (order ? order + '%0A' : '') +
-            '%0A' +
-            'Mohon info penawaran harga dari Agung Perkasa.%0A' +
+        const pesan = 'Halo Agung Perkasa,\n\n' +
+            'Saya mau tanya soal bore pile diameter ' + diameter + 'cm.\n\n' +
+            'Spesifikasi:\n' +
+            '- Alat: ' + alatName + '\n' +
+            '- Diameter: ' + diameter + ' cm\n' +
+            '- Kedalaman: ' + depth + ' m\n' +
+            '- Jumlah titik: ' + points + ' titik\n\n' +
+            'Estimasi total: ' + total + '\n' +
+            'Estimasi waktu: ' + estimasi + '\n' +
+            (order ? order + '\n' : '') +
+            '\nMohon info penawaran harga dari Agung Perkasa.\n' +
             'Terima kasih.';
 
-        window.open('https://wa.me/6285710277854?text=' + pesan, '_blank');
+        window.open('https://wa.me/6285710277854?text=' + encodeURIComponent(pesan), '_blank', 'noopener,noreferrer');
     };
 
     // ===== 9. INIT =====

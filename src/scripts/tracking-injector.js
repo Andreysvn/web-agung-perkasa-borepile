@@ -1,10 +1,11 @@
-// Global non-blocking tracking & contextual WhatsApp CTA injector for Agung Perkasa Borepile
+// Global non-blocking tracking & telemetry collector for Agung Perkasa Borepile
+// Preserves clean, natural WhatsApp chat messages while logging full attribution, device, scroll, and lead events to Webhook & GTM.
 import config from '../data/config.json';
 import {
+  ATTRIBUTION_TTL_MS,
   DEFAULT_ATTRIBUTION_KEY,
   captureAttribution,
   createTrackingEvent,
-  formatAttributionRef,
   getDeviceLabel,
   isAutomatedVisitor,
   isRecentWhatsAppClick,
@@ -13,7 +14,85 @@ import {
 
 const WHATSAPP_URL_RE = /(?:^https?:\/\/)?(?:(?:www|api|chat)\.)?(?:wa\.me|whatsapp\.com)/i;
 const SESSION_REFERRER_KEY = 'apb_referrer';
+const PERSISTED_REFERRER_KEY = 'apb_referrer_v2';
+const SESSION_ID_KEY = 'apb_sid';
+const CF_TRACE_STORAGE_KEY = 'apb_cf_trace_v1';
+const CF_TRACE_TTL_MS = 30 * 60 * 1000;
 const WEBHOOK_OVERRIDE_KEY = 'apb_webhook_url';
+
+export function parseCloudflareTrace(traceText) {
+  if (!traceText || typeof traceText !== 'string') return { ip: '-', loc: '' };
+  let ip = '';
+  let loc = '';
+  const lines = traceText.split(/\r?\n/);
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i];
+    const eqIdx = line.indexOf('=');
+    if (eqIdx <= 0) continue;
+    const key = line.slice(0, eqIdx).trim();
+    const val = line.slice(eqIdx + 1).trim();
+    if (key === 'ip' && val && !/\s/.test(val) && val.length <= 64) {
+      ip = val;
+    } else if (key === 'loc' && /^[A-Z]{2}$/i.test(val)) {
+      loc = val.toUpperCase();
+    }
+  }
+  return { ip: ip || '-', loc };
+}
+
+function readCachedCfTrace() {
+  try {
+    const raw = sessionStorage.getItem(CF_TRACE_STORAGE_KEY);
+    if (!raw) return { ip: '-', loc: '' };
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed.ip === 'string' && parsed.ip !== '-' && Number.isFinite(parsed.ts)) {
+      if ((Date.now() - parsed.ts) <= CF_TRACE_TTL_MS) {
+        return { ip: parsed.ip, loc: typeof parsed.loc === 'string' ? parsed.loc : '' };
+      }
+    }
+  } catch (_) {}
+  return { ip: '-', loc: '' };
+}
+
+function fetchCloudflareTrace(timeoutMs = 900) {
+  try {
+    if (typeof fetch !== 'function' || typeof window === 'undefined') {
+      return Promise.resolve({ ip: '-', loc: '' });
+    }
+    const host = (window.location && window.location.hostname) || '';
+    if (!host || host === 'localhost' || host === '127.0.0.1') {
+      return Promise.resolve({ ip: '-', loc: '' });
+    }
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+    return fetch('/cdn-cgi/trace', {
+      cache: 'no-store',
+      credentials: 'same-origin',
+      ...(controller ? { signal: controller.signal } : {}),
+    })
+      .then((res) => (res && res.ok ? res.text() : ''))
+      .then((text) => {
+        if (timer) clearTimeout(timer);
+        const trace = parseCloudflareTrace(text);
+        if (trace.ip && trace.ip !== '-') {
+          try {
+            sessionStorage.setItem(CF_TRACE_STORAGE_KEY, JSON.stringify({
+              ip: trace.ip,
+              loc: trace.loc,
+              ts: Date.now(),
+            }));
+          } catch (_) {}
+        }
+        return trace;
+      })
+      .catch(() => {
+        if (timer) clearTimeout(timer);
+        return { ip: '-', loc: '' };
+      });
+  } catch (_) {
+    return Promise.resolve({ ip: '-', loc: '' });
+  }
+}
 
 function resolveWebhookUrl() {
   try {
@@ -26,6 +105,19 @@ function resolveWebhookUrl() {
   return typeof config.trackingWebhookUrl === 'string' ? config.trackingWebhookUrl.trim() : '';
 }
 
+function getOrCreateSessionId() {
+  try {
+    let sid = sessionStorage.getItem(SESSION_ID_KEY);
+    if (!sid) {
+      sid = Math.random().toString(36).slice(2, 8);
+      sessionStorage.setItem(SESSION_ID_KEY, sid);
+    }
+    return sid;
+  } catch (_) {
+    return '';
+  }
+}
+
 function readStoredAttribution() {
   try {
     const saved = localStorage.getItem(DEFAULT_ATTRIBUTION_KEY);
@@ -34,12 +126,30 @@ function readStoredAttribution() {
   return null;
 }
 
+function readExternalReferrer() {
+  try {
+    const ssRef = sessionStorage.getItem(SESSION_REFERRER_KEY);
+    if (ssRef) return ssRef;
+    const raw = localStorage.getItem(PERSISTED_REFERRER_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.url && Number.isFinite(parsed.ts) && (Date.now() - parsed.ts) <= ATTRIBUTION_TTL_MS) {
+        return parsed.url;
+      }
+    }
+  } catch (_) {}
+  return (typeof document !== 'undefined' && document.referrer) ? document.referrer : '-';
+}
+
 function initAttribution() {
   const attribution = captureAttribution(window.location.search, Date.now(), readStoredAttribution());
   try {
     localStorage.setItem(DEFAULT_ATTRIBUTION_KEY, JSON.stringify(attribution));
-    if (document.referrer && !document.referrer.includes(window.location.hostname)) {
-      sessionStorage.setItem(SESSION_REFERRER_KEY, document.referrer);
+    const docRef = document.referrer || '';
+    const isSelf = !docRef || docRef.includes(window.location.hostname);
+    if (!isSelf) {
+      sessionStorage.setItem(SESSION_REFERRER_KEY, docRef);
+      localStorage.setItem(PERSISTED_REFERRER_KEY, JSON.stringify({ url: docRef, ts: Date.now() }));
     }
   } catch (_) {}
   return attribution;
@@ -53,9 +163,6 @@ function formatSlugTitle(slug) {
     .join(' ');
 }
 
-/**
- * Derive concise Indonesian page topic for contextual WhatsApp copy.
- */
 function getPageTopic(pathname) {
   const path = (pathname || '/').replace(/\/+$/, '') || '/';
 
@@ -108,35 +215,6 @@ function getPageTopic(pathname) {
   return 'Bore Pile & Strauss Pile Jabodetabek';
 }
 
-function buildContextualMessage(topic, path, refTag) {
-  return `Halo Agung Perkasa Borepile, saya ingin konsultasi proyek pondasi ${topic} (halaman: ${path}). (Ref: ${refTag})`;
-}
-
-function normalizeWaNumber(rawHref) {
-  const fallback = (config.company && config.company.whatsapp) || '6285710277854';
-  const match = String(rawHref || '').match(/wa\.me\/(\d+)/i);
-  return match ? match[1] : fallback;
-}
-
-function appendRefToUrl(rawUrl, path, refTag) {
-  try {
-    const url = new URL(rawUrl, window.location.origin);
-    if (!WHATSAPP_URL_RE.test(url.href)) return rawUrl;
-
-    const existingText = url.searchParams.get('text') || '';
-    const cleanText = existingText.includes('(Ref:')
-      ? existingText
-      : (existingText
-        ? `${existingText.trim()}\n\nHalaman: ${path}\n(Ref: ${refTag})`
-        : buildContextualMessage(getPageTopic(path), path, refTag));
-
-    const number = normalizeWaNumber(url.href);
-    return `https://wa.me/${number}?text=${encodeURIComponent(cleanText)}`;
-  } catch (_) {
-    return rawUrl;
-  }
-}
-
 function pushDataLayerEvent(event, params = {}) {
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event, ...params });
@@ -171,8 +249,15 @@ function bootTracking() {
   window.__apbTrackingInitialized = true;
 
   const attribution = initAttribution();
-  const refTag = formatAttributionRef(attribution);
   const webhookUrl = resolveWebhookUrl();
+  const sessionId = getOrCreateSessionId();
+  let cfState = readCachedCfTrace();
+  const cfTracePromise = (cfState.ip && cfState.ip !== '-')
+    ? Promise.resolve(cfState)
+    : fetchCloudflareTrace(900).then((trace) => {
+        if (trace && trace.ip && trace.ip !== '-') cfState = trace;
+        return cfState;
+      });
   const path = window.location.pathname || '/';
   const topic = getPageTopic(path);
 
@@ -198,22 +283,19 @@ function bootTracking() {
     try {
       if (isAutomatedVisitor()) return;
       measureScrollPct();
+      const sidSuffix = sessionId ? ` · S:${sessionId}` : '';
       const scrollSuffix = maxScrollPct > 0 ? ` · Scroll ${maxScrollPct}%` : '';
-      const referrer = (() => {
-        try {
-          return sessionStorage.getItem(SESSION_REFERRER_KEY) || document.referrer || '-';
-        } catch (_) {
-          return document.referrer || '-';
-        }
-      })();
+      const locLabel = cfState && cfState.loc ? (cfState.loc === 'ID' ? 'Indonesia (CF)' : `${cfState.loc} (CF)`) : '';
+      const locSuffix = locLabel ? ` · Loc:${locLabel}` : '';
+      const referrer = readExternalReferrer() || '-';
 
       const payload = createTrackingEvent(
         eventName,
         {
           page: path,
-          ip: '-',
+          ip: (cfState && cfState.ip) ? cfState.ip : '-',
           referrer,
-          device: `${getDeviceLabel()}${scrollSuffix}`,
+          device: `${getDeviceLabel()}${sidSuffix}${scrollSuffix}${locSuffix}`,
         },
         attribution,
         Date.now(),
@@ -246,42 +328,41 @@ function bootTracking() {
     sendBeaconLog('CLICK_WA');
   };
 
-  const rewriteWhatsAppLinks = () => {
-    const message = buildContextualMessage(topic, path, refTag);
-    const links = document.querySelectorAll('a[href*="wa.me"], a[href*="whatsapp.com"]');
-    links.forEach((link) => {
-      const rawHref = link.getAttribute('href') || '';
-      if (!rawHref) return;
-      const number = normalizeWaNumber(rawHref);
-      link.setAttribute('href', `https://wa.me/${number}?text=${encodeURIComponent(message)}`);
-      link.dataset.apbContextualWa = '1';
-    });
-  };
-
-  // Wrap window.open once so calculator buttons (sendToWA) & form submissions automatically attach (Ref: ...) and log clicks
+  // Wrap window.open once to log calculator/form WA clicks WITHOUT modifying the clean chat message
   if (!window.__apbWindowOpenWrapped && typeof window.open === 'function') {
     const nativeOpen = window.open.bind(window);
     window.open = function wrappedOpen(url, target, features) {
-      let finalUrl = url;
       if (typeof url === 'string' && WHATSAPP_URL_RE.test(url)) {
-        finalUrl = appendRefToUrl(url, path, refTag);
         const withinClickWindow = (Date.now() - lastTriggerAt) < 5000;
         const ctaLoc = withinClickWindow && lastTriggerLocation ? lastTriggerLocation : 'calculator_or_form';
         recordWhatsAppLead(ctaLoc);
       }
-      return nativeOpen(finalUrl, target, features);
+      return nativeOpen(url, target, features);
     };
     window.__apbWindowOpenWrapped = true;
   }
 
-  rewriteWhatsAppLinks();
-
-  // Log unique page landing once per browser session per path
+  // Log unique page landing once per browser session per path (wait briefly for free Cloudflare /cdn-cgi/trace IP)
   try {
     const landedKey = `apb_landed_${path}`;
     if (!sessionStorage.getItem(landedKey)) {
-      sessionStorage.setItem(landedKey, '1');
-      sendBeaconLog('LANDING');
+      let landingFlushed = false;
+      const flushLanding = () => {
+        if (landingFlushed) return;
+        landingFlushed = true;
+        try {
+          if (sessionStorage.getItem(landedKey)) return;
+          sessionStorage.setItem(landedKey, '1');
+        } catch (_) {}
+        sendBeaconLog('LANDING');
+      };
+
+      if (cfState && cfState.ip && cfState.ip !== '-') {
+        flushLanding();
+      } else {
+        cfTracePromise.then(flushLanding);
+        window.addEventListener('pagehide', flushLanding, { once: true });
+      }
     }
   } catch (_) {}
 
@@ -333,7 +414,7 @@ function bootTracking() {
   window.addEventListener('scroll', onScrollCheck, { passive: true });
   setTimeout(onScrollCheck, 500);
 
-  // Click interception for all WhatsApp CTAs, calculator buttons, and phone links
+  // Click interception for all WhatsApp CTAs, calculator buttons, and phone links (leaves WA message text untouched)
   document.addEventListener('click', (event) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
@@ -350,9 +431,6 @@ function bootTracking() {
 
     const href = link.getAttribute('href') || '';
     if (WHATSAPP_URL_RE.test(href)) {
-      const currentNumber = normalizeWaNumber(href);
-      const freshMessage = buildContextualMessage(topic, path, refTag);
-      link.setAttribute('href', `https://wa.me/${currentNumber}?text=${encodeURIComponent(freshMessage)}`);
       recordWhatsAppLead(getCtaLocation(link));
       return;
     }
@@ -366,14 +444,13 @@ function bootTracking() {
     }
   }, true);
 
-  // Track WA-forwarding form submissions immediately in case user delays opening popup
+  // Track contact/newsletter form trigger location; window.open handles lead logging when opened
   document.addEventListener('submit', (event) => {
     const form = event.target;
     if (!(form instanceof HTMLFormElement)) return;
     if (form.id === 'contactForm' || form.id === 'newsletterForm' || form.id === 'wa-form') {
       lastTriggerLocation = form.id;
       lastTriggerAt = Date.now();
-      recordWhatsAppLead(form.id);
     }
   }, true);
 }

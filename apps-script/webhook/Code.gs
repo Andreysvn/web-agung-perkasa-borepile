@@ -59,6 +59,9 @@ function doPost(e) {
 
     var lock = LockService.getScriptLock();
     var hasLock = lock.tryLock(10000);
+    if (!hasLock) {
+      return jsonWebhookResponse_({ ok: false, error: 'Server busy, retry later' });
+    }
     try {
       var sheet = getWebhookEventsSheet_();
       var recentIds = getRecentEventIdMap_(sheet);
@@ -132,6 +135,9 @@ function normalizeWebhookEvent_(raw) {
 function clampWebhookStr_(val, maxLen) {
   if (val === undefined || val === null) return '';
   var s = String(val).replace(/[\r\n]+/g, ' ').trim();
+  if (/^[=+@]/.test(s) || /^-[^0-9.]/.test(s)) {
+    s = "'" + s;
+  }
   return s.length > maxLen ? s.slice(0, maxLen) : s;
 }
 
@@ -145,6 +151,8 @@ function getWebhookEventsSheet_() {
   var sheet = ss.getSheetByName('Events');
   if (!sheet) {
     sheet = ss.insertSheet('Events');
+  }
+  if (sheet.getLastRow() === 0) {
     sheet.getRange(1, 1, 1, WEBHOOK_EVENT_HEADERS_.length).setValues([WEBHOOK_EVENT_HEADERS_]);
     sheet.setFrozenRows(1);
   }

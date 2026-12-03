@@ -225,11 +225,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const whatsappNumber = '6285710277854';
             const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
             
-            alert('Terima kasih! Anda akan diarahkan ke WhatsApp...');
-            
-            setTimeout(() => {
-                window.open(whatsappUrl, '_blank');
-            }, 500);
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
             
             newsletterForm.reset();
         });
@@ -256,11 +252,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const whatsappNumber = '6285710277854';
             const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
             
-            alert(`Terima kasih ${name}! Pesan Anda akan dikirim ke WhatsApp kami.`);
-            
-            setTimeout(() => {
-                window.open(whatsappUrl, '_blank');
-            }, 500);
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
             
             contactForm.reset();
         });
